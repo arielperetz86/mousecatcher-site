@@ -24,5 +24,5 @@ $lines[] = 'זמן: ' . date('d.m.Y H:i');
 $body = implode("\n", $lines) . "\n";
 $headers = "From: =?UTF-8?B?" . base64_encode('הלוכד') . "?= <office@mousecatcher.co.il>\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit";
 $ok = @mail($to, $subject, $body, $headers, '-f office@mousecatcher.co.il');
-@file_put_contents(__DIR__ . '/../mc-leads.log', date('c') . "\t" . ($ok ? 'sent' : 'FAIL') . "\t" . str_replace("\n", ' | ', $body), FILE_APPEND | LOCK_EX);
+@file_put_contents(dirname(__DIR__, 2) . '/mc-leads.log', date('c') . "\t" . ($ok ? 'sent' : 'FAIL') . "\t" . str_replace("\n", ' | ', $body), FILE_APPEND | LOCK_EX);
 echo json_encode(['ok' => (bool)$ok]);
