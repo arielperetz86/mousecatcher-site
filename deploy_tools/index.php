@@ -8,6 +8,8 @@ function enc($p) { return implode('/', array_map('rawurlencode', explode('/', $p
 function go($p, $qs) { header('Location: ' . enc($p) . ($qs ? '?' . $qs : ''), true, 301); exit; }
 if ($host === 'mousecatcher.co.il') { header('Location: https://www.mousecatcher.co.il' . $uri, true, 301); exit; }
 if ($path === '/lead') { require __DIR__ . '/_app/lead.php'; exit; }
+// קישור מקוצר להשארת ביקורת בגוגל (302 כדי שאפשר יהיה לשנות יעד בעתיד)
+if ($path === '/review' || $path === '/review/') { header('X-Robots-Tag: noindex'); header('Location: https://search.google.com/local/writereview?placeid=ChIJ5ddUrGyzAhURLERS6UJwDHI', true, 302); exit; }
 if ($path === '/admin' || strpos($path, '/admin/') === 0) { require __DIR__ . '/_app/admin.php'; exit; }
 // הפניות 301 מכתובות המערכת הישנה (ArtVision)
 $legacy = ['/legal/privacypolicy' => '/doc/מדיניות-פרטיות', '/legal/termsofuse' => '/doc/תנאי-שימוש', '/legal/regulation' => '/doc/תנאי-שימוש', '/לוכד-' => '/', '/default.aspx' => '/', '/home' => '/', '/home/default.aspx' => '/'];
