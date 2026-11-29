@@ -9,7 +9,7 @@ for d in pagedirs: shutil.copytree(f'{SRC}/{d}', f'{OUT}/p/{d}')
 shutil.copy(f'{SRC}/index.html', f'{OUT}/p/index.html')
 for d in ROOT_KEEP:
     if os.path.isdir(f'{SRC}/{d}'): shutil.copytree(f'{SRC}/{d}', f'{OUT}/{d}')
-for f in ['style.css','common.js','favicon.svg','404.html','sitemap.xml','robots.txt']: shutil.copy(f'{SRC}/{f}', f'{OUT}/{f}')
+for f in ['style.css','common.js','favicon.svg','favicon.ico','apple-touch-icon.png','og.jpg','404.html','sitemap.xml','robots.txt']: shutil.copy(f'{SRC}/{f}', f'{OUT}/{f}')
 shutil.copy(f'{SRC}/lead.php', f'{OUT}/_app/lead.php')
 import urllib.parse as U
 pref='|'.join([re.escape('/'+d+'/') for d in pagedirs]+[re.escape('/'+U.quote(d)+'/') for d in pagedirs])

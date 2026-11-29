@@ -129,12 +129,12 @@ def enrich(d, s, u):
     return re.sub(r'<script type="application/ld\+json">(.*?)</script>', f, s, flags=re.S)
 HEB = 'U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F'; LAT = 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD'
 FONTCSS = ''.join(f"@font-face{{font-family:{fam};font-style:normal;font-weight:{w};font-display:swap;src:url(/fonts/{fam.lower()}-{sub}-{w}-normal.woff2) format('woff2');unicode-range:{rng}}}" for fam, ws in (('Rubik', (500, 700, 800)), ('Assistant', (400, 600, 700))) for w in ws for sub, rng in (('hebrew', HEB), ('latin', LAT)))
-FIXCSS = '.kicker{color:#a8361a!important}.k-cmp h3{filter:brightness(.8)}.band form.form p{color:#0f1c26}.band form.form p small{color:#3d4b53}.vchip{background:#176b3c!important}.crumbs a{text-decoration:underline!important}.phill{display:grid;place-items:center;width:100%;max-height:440px;background:#fbf3e4 radial-gradient(#e9dcc1 1.5px,transparent 1.6px) 0 0/18px 18px;border:3px solid var(--ink,#1d1d1b);border-radius:18px;box-shadow:8px 8px 0 var(--c2,#f2c94c);margin:0 auto}.phill[style='']{aspect-ratio:4/3}.phill .ill{width:62%;height:auto;max-width:280px}.card .im .noro,.card .im .noro svg{display:block;width:100%;height:100%}.card .im .phill{height:100%;border:0;box-shadow:none;border-radius:0;max-height:none}.ed-n{color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}.fh2 a{color:inherit;text-decoration:none}.fh2 a:hover{text-decoration:underline}nav.menu>a,nav.menu .dd>button{flex-shrink:0}@media(min-width:1361px){header .wrap{max-width:1400px}}@media(max-width:1360px){nav.menu{display:none!important}.burger{display:block!important}.top .tel{display:none!important}nav.menu.open{display:flex!important;flex-direction:column;align-items:stretch;position:absolute;top:72px;inset-inline:0;background:var(--ink);border-bottom:3px solid var(--beam);padding:10px max(4vw,16px)}nav.menu.open .dd ul{display:block;position:static;border:0;box-shadow:none;padding:0 12px;background:transparent;color:#fff}nav.menu.open{max-height:calc(100vh - 72px);max-height:calc(100dvh - 72px);overflow-y:auto;overscroll-behavior:contain;padding-bottom:170px!important}}'
-HOMEDESC = 'לוכד עכברים וחולדות 24/6 בכל הארץ: לכידה על המקום והדברה מקצועית. מגיע בדרך כלל עד 30 דקות, החל מ-400 ₪, ברישיון המשרד להגנת הסביבה.'
+FIXCSS = '.kicker{color:#a8361a!important}.k-cmp h3{filter:brightness(.8)}.band form.form p{color:#0f1c26}.band form.form p small{color:#3d4b53}.vchip{background:#176b3c!important}.crumbs a{text-decoration:underline!important}.phill{display:grid;place-items:center;width:100%;max-height:440px;background:#fbf3e4 radial-gradient(#e9dcc1 1.5px,transparent 1.6px) 0 0/18px 18px;border:3px solid var(--ink,#1d1d1b);border-radius:18px;box-shadow:8px 8px 0 var(--c2,#f2c94c);margin:0 auto}.phill[style='']{aspect-ratio:4/3}.phill .ill{width:62%;height:auto;max-width:280px}.card .im .noro,.card .im .noro svg{display:block;width:100%;height:100%}.card .im .phill{height:100%;border:0;box-shadow:none;border-radius:0;max-height:none}.ed-n{color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}.fh2 a{color:inherit;text-decoration:none}.fh2 a:hover{text-decoration:underline}nav.menu>a,nav.menu .dd>button{flex-shrink:0}nav.menu{gap:6px!important}nav.menu>a,nav.menu .dd>a{white-space:nowrap;padding:10px 12px;border-radius:10px;text-decoration:none;font:600 15.5px Assistant;color:#e3edf1;flex-shrink:0}nav.menu .dd>a:hover,nav.menu .dd:hover>a{background:var(--night2);color:#fff}.dd{display:flex;align-items:center}nav.menu .dd>.ddb{padding:10px 6px 10px 2px;margin-inline-start:-8px;font:600 13px Assistant;color:#e3edf1;background:none;border:0;cursor:pointer;border-radius:8px}.dd ul{display:block!important;visibility:hidden;opacity:0;top:100%!important;margin:8px 0 0!important;transition:opacity .15s,visibility 0s .35s;z-index:70}.dd ul::before{content:'';position:absolute;inset-inline:0;top:-14px;height:14px}.dd:hover ul,.dd:focus-within ul,.dd.open ul{visibility:visible;opacity:1;transition-delay:0s}@media(min-width:1361px){header .wrap{max-width:1400px}}@media(max-width:1360px){nav.menu{display:none!important}.burger{display:block!important}.top .tel{display:none!important}nav.menu.open{display:flex!important;flex-direction:column;align-items:stretch;position:absolute;top:72px;inset-inline:0;background:var(--ink);border-bottom:3px solid var(--beam);padding:10px max(4vw,16px)}nav.menu.open .dd{display:block}nav.menu.open .dd>a{display:block}nav.menu.open .ddb{display:none}nav.menu.open .dd ul{visibility:visible;opacity:1;margin:0!important}nav.menu.open .dd ul::before{display:none}nav.menu.open .dd ul{display:block;position:static;border:0;box-shadow:none;padding:0 12px;background:transparent;color:#fff}nav.menu.open{max-height:calc(100vh - 72px);max-height:calc(100dvh - 72px);overflow-y:auto;overscroll-behavior:contain;padding-bottom:170px!important}}'
+HOMEDESC = 'לוכד עכברים וחולדות 24/6 בכל הארץ: לכידה על המקום והדברה מקצועית. מגיע בדרך כלל עד 30 דקות, החל מ-350 ₪, ברישיון המשרד להגנת הסביבה.'
 def perf(d, s):
     s = re.sub(r'<link[^>]*fonts\.g(?:oogleapis|static)\.com[^>]*>\n?', '', s)
     pre = '<link rel="preload" href="/fonts/rubik-hebrew-800-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/assistant-hebrew-400-normal.woff2" as="font" type="font/woff2" crossorigin>'
-    s = s.replace('</title>', '</title>\n' + f'<style>{FONTCSS}{FIXCSS}</style><link rel="icon" href="/favicon.svg" type="image/svg+xml">', 1)
+    s = s.replace('</title>', '</title>\n' + f'<style>{FONTCSS}{FIXCSS}</style><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#0f1c26">', 1)
     css = re.search(r'<link rel="stylesheet" href="([^"]*style\.css)">', s)
     if css:
         p = OUT + urllib.parse.unquote(css.group(1)).lstrip('/')
@@ -146,7 +146,7 @@ def perf(d, s):
     for x in lds: s = s.replace(x, '', 1)
     s = s.replace('</body>', ''.join(lds) + '\n</body>', 1)
     s = re.sub(r'<script src="([^"]*common\.js)"></script>', r'<script src="\1" defer></script>', s)
-    s = s.replace('<title>לוכד עכברים מחיר מ-400 ₪ [פריסה ארצית - עד 30 דקות הגעה] | הלוכד</title>', '<title>לוכד עכברים החל מ-400 ₪ – פריסה ארצית, מגיע בדרך כלל עד 30 דקות | הלוכד</title>')
+    s = s.replace('<title>לוכד עכברים מחיר החל מ-350 ₪ [פריסה ארצית - עד 30 דקות הגעה] | הלוכד</title>', '<title>לוכד עכברים החל מ-350 ₪ – פריסה ארצית, מגיע בדרך כלל עד 30 דקות | הלוכד</title>')
     if 'name="description"' not in s: s = s.replace('</title>', f'</title>\n<meta name="description" content="{HOMEDESC}">', 1)
     return s
 SERVICE = {'p-' + t['dir'] for t in T if t.get('crumb', 'שירותים') == 'שירותים'} | {'p-rats', 'p-mice'}
@@ -264,3 +264,34 @@ AddOutputFilterByType DEFLATE text/html text/css application/javascript applicat
 print(len(pages), 'עמודים')
 
 shutil.copy('/home/claude/mc/design/lead.php', OUT + 'lead.php')
+
+
+# --- favicon files + Open Graph tags (technical; no date change) ---
+for fn in ('favicon.ico', 'apple-touch-icon.png'):
+    shutil.copy('/home/claude/mc/fav/' + fn, OUT + fn)
+for f in glob.glob(OUT + '**/index.html', recursive=True):
+    h = open(f).read()
+    if 'property="og:title"' in h: continue
+    def gx(p):
+        m = re.search(p, h, re.S); return m.group(1).strip() if m else ''
+    t = gx(r'<title>(.*?)</title>'); d = gx(r'<meta name="description" content="(.*?)"'); c = gx(r'<link rel="canonical" href="(.*?)"')
+    if not t or not c: continue
+    main = h[h.find('<main'):] if '<main' in h else h
+    cands = [x for x in re.findall(r'<img[^>]+src="([^"]+\.(?:jpg|jpeg|png|webp))"', main) if not re.search(r'yehuda|license|logo|icon|avatar', x)]
+    src = cands[0] if cands else '/img/hero-hand.webp'
+    src = urllib.parse.unquote(src)
+    lp = OUT + src.lstrip('/') if src.startswith('/') else os.path.join(os.path.dirname(f), src)
+    try:
+        from PIL import Image as _I
+        im0 = _I.open(lp).convert('RGB'); W, HH = 1200, 630; r = max(W / im0.width, HH / im0.height)
+        im0 = im0.resize((round(im0.width * r), round(im0.height * r)), _I.LANCZOS)
+        l, tp = (im0.width - W) // 2, (im0.height - HH) // 2
+        im0.crop((l, tp, l + W, tp + HH)).save(os.path.join(os.path.dirname(f), 'og.jpg'), quality=82, optimize=True, progressive=True)
+        img = (c if c.endswith('/') else c + '/') + 'og.jpg'
+    except Exception as e:
+        print('og img fail', f, e); img = SITE + '/img/hero-hand.webp'
+    og = (f'<meta property="og:type" content="{"website" if c.rstrip("/") == SITE else "article"}"><meta property="og:locale" content="he_IL">'
+          f'<meta property="og:site_name" content="הלוכד"><meta property="og:title" content="{t}"><meta property="og:description" content="{d}">'
+          f'<meta property="og:url" content="{c}"><meta property="og:image" content="{img}"><meta name="twitter:card" content="summary_large_image">')
+    h = h.replace('<link rel="canonical"', og + '\n<link rel="canonical"', 1)
+    open(f, 'w').write(h)

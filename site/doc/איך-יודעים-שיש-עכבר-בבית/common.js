@@ -5,10 +5,10 @@ const top=`<header class="top"><div class="wrap">
 <a class="logo" href="${H}">${LOGO}<span>הלוכד<small>לכידת עכברים וחולדות 24/6</small></span></a>
 <nav class="menu" id="menu" aria-label="תפריט ראשי">
 <a href="${H}">דף הבית</a><a href="${X}">אודות</a>
-<div class="dd"><button type="button">הדברת מכרסמים ▾</button><ul><li><a href="${X}">הדברת חולדות</a></li><li><a href="${X}">הדברת עכברים</a></li><li><a href="${X}">הדברת חפרפרת</a></li><li><a href="${X}">חולדות בגג רעפים</a></li></ul></div>
-<div class="dd"><button type="button">לוכד חולדות ▾</button><ul><li><a href="${X}">חולדה ברכב</a></li><li><a href="${X}">חולדה במטבח</a></li><li><a href="${X}">חולדות בבניין</a></li><li><a href="${X}">חולדה באסלה</a></li><li><a href="${X}">חולדה במזגן</a></li></ul></div>
-<div class="dd"><button type="button">הרחקת מכרסמים ▾</button><ul><li><a href="${X}">הרחקת חולדות</a></li><li><a href="${X}">הרחקת עכברים</a></li></ul></div>
-<div class="dd"><button type="button">פינוי פגרים ▾</button><ul><li><a href="${X}">פינוי פגרים</a></li><li><a href="${X}">פינוי עכבר מת</a></li></ul></div>
+<div class="dd"><a href="${X}">הדברת מכרסמים</a><button type="button" class="ddb" aria-expanded="false" aria-label="תת-תפריט הדברת מכרסמים">▾</button><ul><li><a href="${X}">הדברת חולדות</a></li><li><a href="${X}">הדברת עכברים</a></li><li><a href="${X}">הדברת חפרפרת</a></li><li><a href="${X}">חולדות בגג רעפים</a></li></ul></div>
+<div class="dd"><a href="${X}">לוכד חולדות</a><button type="button" class="ddb" aria-expanded="false" aria-label="תת-תפריט לוכד חולדות">▾</button><ul><li><a href="${X}">חולדה ברכב</a></li><li><a href="${X}">חולדה במטבח</a></li><li><a href="${X}">חולדות בבניין</a></li><li><a href="${X}">חולדה באסלה</a></li><li><a href="${X}">חולדה במזגן</a></li></ul></div>
+<div class="dd"><a href="${X}">הרחקת מכרסמים</a><button type="button" class="ddb" aria-expanded="false" aria-label="תת-תפריט הרחקת מכרסמים">▾</button><ul><li><a href="${X}">הרחקת חולדות</a></li><li><a href="${X}">הרחקת עכברים</a></li></ul></div>
+<div class="dd"><a href="${X}">פינוי פגרים</a><button type="button" class="ddb" aria-expanded="false" aria-label="תת-תפריט פינוי פגרים">▾</button><ul><li><a href="${X}">פינוי עכבר מת</a></li></ul></div>
 <a href="${X}">מחירון</a><a href="${X}">אזורי שירות</a><a href="${X}">המלצות</a><a href="${X}">מדריכים</a><a href="${X}">צור קשר</a></nav>
 <a class="tel" href="tel:0559706833">055-970-6833 ☎</a>
 <button class="burger" type="button" aria-label="פתיחת תפריט" aria-controls="menu">☰</button>
@@ -24,7 +24,7 @@ ${col('מדריכים',['איך יודעים שיש עכבר בבית','קקי �
 <button class="a11y" aria-label="תפריט נגישות">♿</button>
 <div class="cookie" id="ck"><span>האתר משתמש בעוגיות לשיפור הגלישה. <a href="${X}">מדיניות פרטיות</a></span><button type="button">הבנתי</button></div>`;
 document.querySelector('.burger').addEventListener('click',()=>document.getElementById('menu').classList.toggle('open'));
-for(const d of document.querySelectorAll('.dd>button'))d.addEventListener('click',()=>d.parentNode.classList.toggle('open'));
+for(const d of document.querySelectorAll('.dd>.ddb'))d.addEventListener('click',()=>{const o=d.parentNode.classList.toggle('open');d.setAttribute('aria-expanded',o)});
 document.querySelector('#ck button').addEventListener('click',()=>document.getElementById('ck').remove());
 const T0=Date.now();for(const f of document.querySelectorAll('form.form'))f.addEventListener('submit',async e=>{e.preventDefault();if(f.dataset.busy)return;f.dataset.busy=1;const b=f.querySelector('button[type=submit]');if(b)b.disabled=true;const fd=new FormData(f);fd.append('t',T0);fd.append('w','');const h=document.querySelector('h1');fd.append('pg',(h?h.textContent:document.title).trim());let ok=false;try{const r=await fetch('/lead.php',{method:'POST',body:fd});ok=(await r.json()).ok}catch(x){}if(ok){f.classList.add('sent');return}delete f.dataset.busy;if(b)b.disabled=false;let m=f.querySelector('.ferr');if(!m){m=document.createElement('p');m.className='ferr';m.style.cssText='color:#b3261e;font-weight:700;margin:8px 0 0';f.appendChild(m)}m.innerHTML='השליחה לא הצליחה. אפשר להתקשר: <a href="tel:0559706833">055-970-6833</a>'});
 for(const c of document.querySelectorAll('[data-car]')){const t=c.querySelector('.track');const step=()=>t.firstElementChild.getBoundingClientRect().width+18;
