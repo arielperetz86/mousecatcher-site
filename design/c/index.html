@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>הלוכד – כיוון 3: קו חם</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800;900&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: קצר ומרגיע, כמו מוקדן חירום. IDEA: "קו חם" – הדף שואל מה קרה ומשתנה לפי התשובה, כמו אפליקציית חירום. COLOUR: לבן, כחול חשמלי, כתום בטיחות. TYPE: Rubik שחור-כבד לכותרות */
+:root{--blue:#1546d6;--blue2:#0e2f94;--sky:#e8efff;--orange:#ff7a1a;--ink:#0d1530;--mute:#5a6480;--line:#d9e0f2;--ok:#16a34a}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Assistant,system-ui,sans-serif}
+h1,h2,h3{font-family:Rubik,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+a{color:inherit}img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1160px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(40px,6vw,80px) 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 26px;border-radius:16px;font:800 18px Rubik;text-decoration:none;border:0;cursor:pointer}
+.btn.call{background:var(--orange);color:#1a0d00;box-shadow:0 8px 22px rgba(255,122,26,.35)}
+.btn.blue{background:var(--blue);color:#fff}
+.btn.w{background:#25d366;color:#06301a}
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font:900 26px Rubik;text-decoration:none;color:var(--blue)}
+.logo i{width:38px;height:38px;border-radius:12px;background:var(--blue);display:grid;place-items:center;font-style:normal;color:#fff;font-size:20px}
+.live{display:flex;align-items:center;gap:8px;font:700 14px Assistant;color:var(--ok);background:#eafbf0;border-radius:999px;padding:6px 12px}
+.live::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(22,163,74,.6);animation:pl 1.8s infinite}
+@keyframes pl{70%{box-shadow:0 0 0 10px rgba(22,163,74,0)}100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}}
+header nav{margin-inline-start:auto;display:flex;gap:12px;font-weight:700;font-size:14.5px;white-space:nowrap}header .tel{white-space:nowrap}header nav a{text-decoration:none}
+header .tel{font:800 18px Rubik;color:var(--blue);text-decoration:none;direction:ltr}
+/* פתיחה: מה קרה */
+.hero{background:linear-gradient(180deg,var(--sky),#fff);padding:40px 0 30px}
+.hero h1{font-size:clamp(40px,5.6vw,72px);font-weight:900;color:var(--ink)}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero .sub{font:700 clamp(17px,1.7vw,20px) Rubik;color:var(--mute);margin:12px 0 26px}
+.ask{font:800 20px Rubik;margin:0 0 12px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.tile{display:grid;gap:8px;justify-items:start;text-align:right;background:#fff;border:3px solid var(--line);border-radius:22px;padding:18px;cursor:pointer;font:inherit;color:inherit;transition:transform .12s}
+.tile:hover{transform:translateY(-3px)}
+.tile .em{font-size:36px;line-height:1}
+.tile b{font:800 20px Rubik}.tile span{font-size:14.5px;color:var(--mute)}
+.tile[aria-pressed=true]{border-color:var(--blue);background:var(--sky);box-shadow:0 0 0 4px rgba(21,70,214,.15)}
+.plan{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:22px;margin-top:20px}
+.card{background:#fff;border:2px solid var(--line);border-radius:24px;padding:24px}
+.card.hot{border-color:var(--blue);box-shadow:0 18px 40px rgba(21,70,214,.12)}
+.card h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:10px}
+.todo{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px;counter-reset:t}
+.todo li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
+.todo li::before{counter-increment:t;content:counter(t);width:34px;height:34px;border-radius:50%;background:var(--sky);color:var(--blue);display:grid;place-items:center;font:800 16px Rubik}
+.todo li b{display:block}
+.eta{display:grid;gap:14px;align-content:start}
+.eta .big{font:900 54px/1 Rubik;color:var(--blue)}.eta .big small{font:700 18px Rubik;color:var(--mute)}
+.eta .btn{width:100%}
+.eta .p{font-size:15px;color:var(--mute);margin:0}
+/* טופס */
+.form{display:grid;gap:12px}
+.form input,.form select{height:56px;border:2px solid #b8c4e6;border-radius:14px;padding:0 16px;font:16px Assistant;background:#fbfcff;text-align:right;width:100%}
+.form input:focus,.form select:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 4px var(--sky)}
+.form input[type=tel]{direction:rtl}.form .ok{display:none;font-weight:700;color:var(--ok)}.form.sent>*:not(.ok){display:none}.form.sent .ok{display:block}
+/* מספרים */
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.nums div{background:var(--ink);color:#fff;border-radius:22px;padding:22px}
+.nums b{display:block;font:900 40px Rubik;color:#ffb36b}.nums span{color:#c3cbe6}
+/* שירותים */
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}
+.svc a{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:22px;padding:14px;text-decoration:none}
+.svc a:hover{border-color:var(--blue)}
+.svc img{width:150px;height:130px;object-fit:cover;border-radius:16px}
+.svc h3{font-size:22px;margin-bottom:6px}.svc p{margin:0;color:var(--mute);font-size:15.5px}
+/* ציר זמן לילה */
+.night{background:var(--ink);color:#fff;border-radius:28px;padding:clamp(24px,4vw,44px);display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:30px;align-items:center}
+.night h2{color:#fff;font-size:clamp(28px,3.2vw,40px)}.night p{color:#c3cbe6}
+.tl{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:0;position:relative}
+.tl li{display:grid;grid-template-columns:70px 1fr;gap:14px;padding:10px 0;border-top:1px dashed #33406b}
+.tl li b{font:800 18px Rubik;color:#ffb36b;direction:ltr;text-align:right}
+.night img{border-radius:22px;width:100%;aspect-ratio:3/4;object-fit:cover}
+/* המלצות */
+.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.rv{background:var(--sky);border-radius:22px;padding:20px}.rv .s{color:#f59e0b}.rv p{margin:8px 0 10px}.rv b{font:700 16px Rubik}
+.car-nav{display:none}
+/* מדריך */
+.acc{margin-top:22px;display:grid;gap:10px}
+.acc details{border:2px solid var(--line);border-radius:18px;background:#fff}
+.acc summary{cursor:pointer;list-style:none;padding:18px 20px;font:800 19px Rubik;display:flex;justify-content:space-between}
+.acc summary::after{content:"＋";color:var(--blue)}.acc details[open] summary::after{content:"－"}
+.acc details>div{padding:0 20px 18px}.acc p{margin:0 0 12px}
+footer{background:#f4f6fc;border-top:1px solid var(--line);padding:36px 0 90px;font-size:15px}
+footer .g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}footer b{font:800 17px Rubik}
+footer ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}footer a{text-decoration:none}
+.fab{position:fixed;bottom:18px;inset-inline-start:18px;z-index:9;display:flex;gap:10px}
+.fab a{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-size:26px;text-decoration:none;box-shadow:0 10px 24px rgba(0,0,0,.2)}
+.fab a:first-child{background:var(--orange)}.fab a:last-child{background:#25d366}
+@media(max-width:1240px){header nav{display:none}header .tel{margin-inline-start:auto}}
+@media(max-width:980px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.plan,.night{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.svc{grid-template-columns:minmax(0,1fr)}header nav{display:none}
+.revs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.rv{flex:0 0 82%;scroll-snap-align:start}.car-nav{display:flex;gap:8px;justify-content:center;margin-top:12px}.car-nav button{width:46px;height:46px;border-radius:50%;border:2px solid var(--blue);background:#fff;color:var(--blue);font-size:20px}footer .g{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.svc a{grid-template-columns:100px minmax(0,1fr)}.svc img{width:100px;height:100px}.live{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="#"><i>🐭</i>הלוכד</a><span class="live">לוכדים זמינים עכשיו</span>
+<nav><a href="#">אודות</a><a href="#">הדברת מכרסמים</a><a href="#">לוכד חולדות</a><a href="#">הרחקת מכרסמים</a><a href="#">מחירון</a><a href="#">אזורי שירות</a><a href="#">המלצות</a><a href="#">בלוג</a><a href="#">צור קשר</a></nav>
+<a class="tel" href="tel:0559706833">055-970-6833</a></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<h1>לוכד עכברים <em>24 שעות</em></h1>
+<p class="sub">לוכד עכברים לטיפול במכרסמים מהיום להיום – בפריסה ארצית</p>
+<p class="ask">מה קרה? בחרו ונגיד לכם בדיוק מה לעשות</p>
+<div class="tiles" id="tiles">
+<button class="tile" type="button" aria-pressed="true" data-k="see"><span class="em">👀</span><b>ראיתי עכבר</b><span>בבית, עכשיו</span></button>
+<button class="tile" type="button" aria-pressed="false" data-k="rat"><span class="em">🐀</span><b>יש חולדה</b><span>גדולה, במטבח או באסלה</span></button>
+<button class="tile" type="button" aria-pressed="false" data-k="noise"><span class="em">🌙</span><b>שומעים רעשים</b><span>בתקרה או בקיר, בלילה</span></button>
+<button class="tile" type="button" aria-pressed="false" data-k="signs"><span class="em">⚫</span><b>מצאתי סימנים</b><span>גללים או כרסום</span></button>
+</div>
+<div class="plan">
+<div class="card hot" aria-live="polite"><h2 id="pt">ראיתם עכבר בבית</h2><p id="pp" style="margin:0;color:var(--mute)">אל תיבהלו ואל תנסו לתפוס אותו בידיים. עד שהלוכד מגיע:</p><ol class="todo" id="pl"></ol></div>
+<div class="card eta"><span class="p">זמן הגעה ממוצע</span><div class="big">30 <small>דקות</small></div><a class="btn call" href="tel:0559706833">☎ חייגו עכשיו</a><a class="btn w" href="https://wa.me/972559378507">שליחת תמונה בוואטסאפ</a>
+<form class="form" aria-label="שיחה חוזרת"><input name="n" placeholder="שם" required><input name="p" type="tel" placeholder="טלפון לשיחה חוזרת" required inputmode="tel"><button class="btn blue" type="submit">חזרו אליי</button><div class="ok">✓ קיבלנו. מתקשרים אליכם עכשיו.</div></form></div>
+</div></div></section>
+
+<section class="band" style="padding-top:20px"><div class="wrap nums"><div><b>30 דק׳</b><span>זמן הגעה ממוצע</span></div><div><b>24/7</b><span>גם בלילה ובשבת</span></div><div><b>15+</b><span>שנות ניסיון בלכידה</span></div><div><b>300 ₪</b><span>מחיר התחלתי</span></div></div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap"><h2 style="font-size:clamp(28px,3.4vw,42px)">במה אנחנו מטפלים</h2>
+<div class="svc">
+<a href="#"><img src="img/pole.jpg" alt="לכידת עכבר בלוכדן"><div><h3>לוכד עכברים</h3><p>לכידה על המקום, בידיים או בלוכדן, ושחרור הרחק ממגורים.</p></div></a>
+<a href="#"><img src="img/cage.jpg" alt="חולדה בכלוב"><div><h3>לוכד חולדות</h3><p>חולדה ברכב, במטבח, במזגן או באסלה – מאתרים ולוכדים.</p></div></a>
+<a href="#"><img src="img/building.jpg" alt="חולדה בבניין"><div><h3>הדברת מכרסמים</h3><p>כשיש הרבה מכרסמים, הדברה מבוקרת עם לכידה ואיטום.</p></div></a>
+<a href="#"><img src="img/valve.jpg" alt="התקנת שסתום אל חוזר"><div><h3>הרחקת מכרסמים</h3><p>איטום ושסתום אל חוזר, כדי שהם לא יחזרו.</p></div></a>
+</div></div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap"><div class="night">
+<div><h2>ככה נראה לילה עם עכבר, כשמתקשרים אלינו</h2><p>לוכד עכברים 24 שעות, גם בסוף השבוע. אין צורך לחכות לבוקר.</p>
+<ol class="tl"><li><b>23:42</b><span>שומעים רעש במטבח ומתקשרים</span></li><li><b>23:44</b><span>מקבלים הנחיות מה לעשות עד ההגעה</span></li><li><b>00:15</b><span>הלוכד מגיע ומאתר את שביל ההליכה</span></li><li><b>00:30</b><span>העכבר נלכד, ומקבלים הסבר מאיפה נכנס</span></li><li><b>00:40</b><span>הולכים לישון בשקט</span></li></ol></div>
+<img src="img/catch1.jpg" alt="לוכד מחזיק חולדה שנלכדה"></div></div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap"><h2 style="font-size:clamp(28px,3.4vw,42px)">ממליצים עלינו</h2>
+<div class="revs" id="revs"><div class="rv"><span class="s">★★★★★</span><p>שגיב טיפל לנו בבעיית מכרסמים בעליית גג אחרי שמדביר אחר לא הצליח. כבר חודשיים אין זכר לחולדות.</p><b>רום בן כהן</b></div><div class="rv"><span class="s">★★★★★</span><p>באמצע הלילה ראיתי חולדה על השיש. שגיב הגיע תוך זמן קצר, לכד אותה והשאיר 2 מלכודות ליתר ביטחון.</p><b>אורטל קימחי</b></div><div class="rv"><span class="s">★★★★★</span><p>גרה בחיפה, בעלי ניסה ללכוד לבד בלי הצלחה. התקשרתי, ותוך חצי שעה העכבר נלכד.</p><b>רננה מועלם</b></div></div>
+<div class="car-nav"><button type="button" aria-label="הקודם" data-d="1">→</button><button type="button" aria-label="הבא" data-d="-1">←</button></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap"><h2 style="font-size:clamp(28px,3.4vw,42px)">כל מה שכדאי לדעת</h2>
+<div class="acc">
+<details open><summary>למה לכידה ולא הדברה?</summary><div><p>הדברה מתאימה כשיש כמות גדולה מאוד של מכרסמים. בכל מצב אחר עדיף לתפוס את המכרסם ולא לחכות שימות מרעל בתוך הקיר. עכברים לומדים ממה להיזהר, ומלכודות שמשאירות פגרים מאבדות מיעילותן.</p></div></details>
+<details><summary>זיהוי סימני עכברים בוואטסאפ</summary><div><p>אל תנחשו אם הגללים בארון הם של עכבר. צלמו ושלחו, ותקבלו תשובה. לפי הגודל והצורה אפשר לדעת אם זו חולדה או עכבר. הייעוץ בחינם ובכל שעה.</p></div></details>
+<details><summary>איך לוכדים עכבר על המקום?</summary><div><p>מאתרים את שביל ההליכה ולוכדים עם כפפות עבות או בלוכדן, ואז מעבירים לכלוב סגור ומשחררים רחוק מכם. לא לנסות לבד – נשיכה היא סיכון אמיתי.</p></div></details>
+<details><summary>כמה עולה לכידת עכבר?</summary><div><p>החל מ-300 ₪, כולל הגעה מיידית ולכידה על המקום. לעסקים ולקוחות קבועים יש מחיר מיוחד, והמחיר נקבע מראש בטלפון.</p></div></details>
+<details><summary>האם עכברים חוזרים?</summary><div><p>כל עוד יש להם סיבה. לכן מאתרים מה מושך אותם ומסבירים איך למנוע את הגעתם בשנית.</p></div></details>
+</div></div></section>
+</main>
+<footer><div class="wrap g"><div><b>הלוכד</b><ul><li><a href="tel:0559706833">055-970-6833</a></li><li><a href="#">אודות</a></li><li><a href="#">צור קשר</a></li></ul></div><div><b>שירותים</b><ul><li><a href="#">לוכד עכברים</a></li><li><a href="#">לוכד חולדות</a></li><li><a href="#">מחירון</a></li></ul></div><div><b>אזורים</b><ul><li><a href="#">תל אביב</a></li><li><a href="#">חיפה</a></li><li><a href="#">כל האזורים</a></li></ul></div><div><b>מדריכים</b><ul><li><a href="#">איך יודעים שיש עכבר</a></li><li><a href="#">שסתום אל חוזר</a></li></ul></div></div></footer>
+<div class="fab"><a href="tel:0559706833" aria-label="חיוג">☎</a><a href="https://wa.me/972559378507" aria-label="וואטסאפ">💬</a></div>
+<script>{
+const D={see:['ראיתם עכבר בבית','אל תיבהלו ואל תנסו לתפוס אותו בידיים. עד שהלוכד מגיע:',['<b>סגרו את דלת החדר</b>ושימו מגבת מתחת לדלת, כדי שלא יעבור לחדר אחר','<b>הוציאו ילדים וחיות מהחדר</b>עכבר מבוהל עלול לנשוך','<b>שימו לב לאן ברח</b>זה יקצר מאוד את זמן הלכידה']],
+rat:['יש חולדה בבית','חולדה גדולה וחזקה יותר מעכבר, ולכן חשוב לא להתקרב. עד שהלוכד מגיע:',['<b>אם היא באסלה – סגרו את המכסה</b>ושימו עליו משקל כבד','<b>סגרו את החדר</b>והרחיקו ילדים וחיות מחמד','<b>אל תשתמשו ברעל עכשיו</b>היא עלולה למות במקום שקשה להגיע אליו']],
+noise:['שומעים רעשים בתקרה או בקיר','רעש של שריטות בלילה הוא סימן מובהק למכרסם פעיל. מה עושים:',['<b>רשמו באיזו שעה ובאיזה קיר</b>זה עוזר לאתר את המחילה','<b>בדקו אם יש גללים בבוידעם או בארונות</b>וצלמו אותם','<b>אל תאטמו פתחים לפני הלכידה</b>אחרת הוא ייתקע בפנים']],
+signs:['מצאתם גללים או סימני כרסום','אין צורך לנחש. ככה בודקים אם זה עכבר:',['<b>צלמו את הגללים ליד מטבע</b>כדי שנראה את הגודל','<b>שלחו בוואטסאפ</b>ונגיד לכם אם זה עכבר או חולדה','<b>סגרו את המזון בקופסאות</b>עד שמגיעים']]};
+const tiles=[...document.querySelectorAll('#tiles .tile')];
+const show=k=>{const [t,p,l]=D[k];pt.textContent=t;pp.textContent=p;pl.innerHTML=l.map(x=>'<li><span>'+x.replace('</b>','</b> ')+'</span></li>').join('');tiles.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k))};
+tiles.forEach(b=>b.onclick=()=>show(b.dataset.k));show('see');
+for(const f of document.querySelectorAll('form'))f.onsubmit=e=>{e.preventDefault();f.classList.add('sent')};
+const r=document.getElementById('revs');document.querySelectorAll('.car-nav button').forEach(b=>b.onclick=()=>r.scrollBy({left:(+b.dataset.d)*r.firstElementChild.getBoundingClientRect().width,behavior:'smooth'}));
+}</script>
+</body>
+</html>

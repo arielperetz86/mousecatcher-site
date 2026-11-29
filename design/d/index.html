@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>הלוכד – כיוון 4: בית בחתך</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Varela+Round&display=swap" rel="stylesheet">
+<style>
+/* VOICE: חם ושכונתי. IDEA: בית בחתך – לוחצים על חדר ורואים איפה מכרסמים מסתתרים ומה עושים. COLOUR: קרם, טורקיז עמוק, חרדל. TYPE: Secular One לכותרות, Varela Round לטקסט */
+:root{--cream:#fbf4e6;--paper:#fffaf0;--teal:#0f5e5b;--teal2:#0a403e;--mus:#e8a317;--ink:#1f2a29;--mute:#5d6b69;--line:#e3d6bb;--wall:#f3e2c2;--roof:#c4552d}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.65 "Varela Round",system-ui,sans-serif}
+h1,h2,h3{font-family:"Secular One",sans-serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+a{color:inherit}img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(44px,6vw,84px) 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 24px;border-radius:999px;font:400 18px "Secular One";text-decoration:none;border:0;cursor:pointer}
+.btn.t{background:var(--teal);color:#fff}.btn.m{background:var(--mus);color:#2a1c00}.btn.o{background:transparent;border:2px solid var(--teal);color:var(--teal)}
+header{background:var(--paper);border-bottom:2px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:18px;height:72px}
+.logo{font:400 30px "Secular One";color:var(--teal);text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo svg{width:34px;height:34px}
+header nav{margin-inline-start:auto;display:flex;gap:16px;font-size:15px}header nav a{text-decoration:none}
+header .btn{min-height:44px;padding:0 18px;font-size:16px}
+/* פתיחה */
+.hero{padding:40px 0 10px}
+.hero .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;margin-bottom:22px}
+.hero h1{font-size:clamp(40px,5.4vw,70px);color:var(--teal2)}
+.hero h1 span{color:var(--mus)}
+.hero .sub{font-size:clamp(17px,1.6vw,20px);color:var(--mute);margin:10px 0 0}
+.hint{font-size:15px;color:var(--teal);background:#e2efe9;border-radius:999px;padding:8px 14px;white-space:nowrap}
+.house{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:22px;align-items:stretch}
+.svgbox{background:var(--paper);border:2px solid var(--line);border-radius:28px;padding:14px}
+.svgbox svg{width:100%;height:auto;display:block}
+.hs{cursor:pointer}
+.hs circle.p{fill:var(--mus);stroke:#fff;stroke-width:4}
+.hs circle.r{fill:none;stroke:var(--mus);stroke-width:3;opacity:.7;transform-origin:center;transform-box:fill-box;animation:rp 2s infinite}
+.hs text{font:400 22px "Secular One";fill:#2a1c00;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.hs.on circle.p{fill:var(--teal)}.hs.on text{fill:#fff}
+.hs:focus{outline:none}.hs:focus-visible circle.p{stroke:var(--teal2);stroke-width:6}
+@keyframes rp{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.9);opacity:0}}
+.room{background:var(--teal);color:#fff;border-radius:28px;padding:26px;display:grid;gap:12px;align-content:start}
+.room .tag{font-size:14px;color:#bfe0d9}
+.room h2{font-size:clamp(26px,2.6vw,34px);color:#fff}
+.room p{margin:0;color:#e1efeb}
+.room ul{margin:0;padding:0 18px 0 0;display:grid;gap:6px;color:#fff}
+.room .btn{margin-top:6px}
+.room .btn.m{width:100%}
+.rooms-m{display:none}
+/* טופס */
+.formbox{background:var(--paper);border:3px solid var(--teal);border-radius:28px;padding:clamp(22px,3vw,34px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px;align-items:center}
+.formbox h2{font-size:clamp(28px,3vw,38px);color:var(--teal2)}
+.formbox p{color:var(--mute);margin:8px 0 0}
+.form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.form input,.form select{height:56px;border:2px solid #c9b78f;border-radius:16px;padding:0 16px;font:16px "Varela Round";background:#fff;text-align:right;width:100%}
+.form input:focus,.form select:focus{outline:0;border-color:var(--teal);box-shadow:0 0 0 4px #d6ebe5}
+.form input[type=tel]{direction:rtl}.form .btn{grid-column:1/-1}
+.form .ok{display:none;grid-column:1/-1;color:var(--teal);font-weight:700}.form.sent>*:not(.ok){display:none}.form.sent .ok{display:block}
+/* למה לכידה */
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;align-items:center}
+.why h2{font-size:clamp(30px,3.4vw,44px);color:var(--teal2);margin-bottom:12px}
+.why p{margin:0 0 14px}
+.why .pics{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.why .pics img{border-radius:24px;aspect-ratio:4/5;object-fit:cover}
+.why .pics img:last-child{margin-top:40px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.facts div{background:var(--paper);border:2px solid var(--line);border-radius:20px;padding:16px}
+.facts b{display:block;font:400 30px "Secular One";color:var(--mus)}
+/* שירותים */
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
+.cards a{background:var(--paper);border:2px solid var(--line);border-radius:24px;overflow:hidden;text-decoration:none;display:grid}
+.cards a:hover{border-color:var(--teal)}
+.cards img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.cards div{padding:16px}.cards h3{font-size:21px;color:var(--teal2);margin-bottom:6px}.cards p{margin:0;font-size:15px;color:var(--mute)}
+/* צוות */
+.team{background:var(--teal2);color:#fff;border-radius:32px;padding:clamp(24px,4vw,46px);display:grid;grid-template-columns:240px minmax(0,1fr);gap:30px;align-items:center}
+.team img{border-radius:50%;aspect-ratio:1;object-fit:cover;border:6px solid var(--mus)}
+.team h2{color:#fff;font-size:clamp(28px,3vw,38px)}.team p{color:#d6e8e3}
+.revs{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:18px;scrollbar-width:none}
+.rv{flex:0 0 calc(50% - 7px);scroll-snap-align:start;background:rgba(255,255,255,.08);border-radius:20px;padding:18px}
+.rv p{margin:0 0 8px;color:#fff}.rv b{color:var(--mus)}
+.nav{display:flex;gap:8px;margin-top:12px}
+.nav button{width:46px;height:46px;border-radius:50%;border:2px solid var(--mus);background:transparent;color:var(--mus);font-size:20px;cursor:pointer}
+/* שאלות */
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.faq details{background:var(--paper);border:2px solid var(--line);border-radius:20px}
+.faq summary{list-style:none;cursor:pointer;padding:18px;font:400 19px "Secular One";color:var(--teal2);display:flex;justify-content:space-between;gap:10px}
+.faq summary::after{content:"+";color:var(--mus);font-size:24px;line-height:1}.faq details[open] summary::after{content:"–"}
+.faq details>p{margin:0;padding:0 18px 18px}
+footer{background:var(--paper);border-top:2px solid var(--line);padding:34px 0 96px;font-size:15px}
+footer .g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}footer b{font:400 18px "Secular One";color:var(--teal)}
+footer ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}footer a{text-decoration:none}
+.mbar{display:none}
+@media(max-width:980px){header nav{display:none}.house,.formbox,.why,.team{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.form{grid-template-columns:minmax(0,1fr)}.team img{width:160px}.rv{flex-basis:86%}footer .g{grid-template-columns:1fr 1fr}.faq{grid-template-columns:minmax(0,1fr)}
+.rooms-m{display:flex;gap:8px;overflow-x:auto;margin-top:12px;scrollbar-width:none}.rooms-m button{flex:0 0 auto;border:2px solid var(--teal);background:#fff;color:var(--teal);border-radius:999px;padding:8px 14px;font:16px "Varela Round"}.rooms-m button[aria-pressed=true]{background:var(--teal);color:#fff}
+.mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;bottom:0;inset-inline:0;padding:10px;background:var(--paper);border-top:2px solid var(--line);z-index:9}.mbar .btn{min-height:50px}.hero .top{grid-template-columns:minmax(0,1fr)}.hint{justify-self:start}}
+@media(max-width:560px){.facts{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:minmax(0,1fr)}header .btn{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="#"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="22" r="13" fill="#0f5e5b"/><circle cx="10" cy="11" r="6" fill="#0f5e5b"/><circle cx="30" cy="11" r="6" fill="#0f5e5b"/><circle cx="15" cy="21" r="2" fill="#fff"/><circle cx="25" cy="21" r="2" fill="#fff"/><circle cx="20" cy="27" r="2.4" fill="#e8a317"/></svg>הלוכד</a>
+<nav><a href="#">אודות</a><a href="#">הדברת מכרסמים</a><a href="#">לוכד חולדות</a><a href="#">הרחקת מכרסמים</a><a href="#">מחירון</a><a href="#">אזורי שירות</a><a href="#">המלצות</a><a href="#">בלוג</a><a href="#">צור קשר</a></nav>
+<a class="btn t" href="tel:0559706833">055-970-6833</a></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<div class="top"><div><h1>לוכד עכברים <span>24 שעות</span></h1><p class="sub">לוכד עכברים לטיפול במכרסמים מהיום להיום – בכל חלק בבית, ובפריסה ארצית</p></div><span class="hint">👆 לחצו על מקום בבית</span></div>
+<div class="house">
+<div class="svgbox">
+<svg viewBox="0 0 800 560" role="group" aria-label="בית בחתך – בחרו מקום">
+<rect x="0" y="470" width="800" height="90" fill="#8a6a43"/><rect x="0" y="462" width="800" height="12" fill="#6f9f4a"/>
+<path d="M40 470 C60 520 120 520 160 540" stroke="#5b4630" stroke-width="10" fill="none" opacity=".5"/>
+<path d="M330 470 L330 545 L520 545" stroke="#9aa3a6" stroke-width="18" fill="none" stroke-linecap="round"/>
+<polygon points="110,190 400,40 690,190" fill="var(--roof)"/><polygon points="160,190 400,70 640,190" fill="#f6d7b0"/>
+<rect x="135" y="190" width="530" height="280" fill="var(--wall)" stroke="#d4bb8e" stroke-width="4"/>
+<line x1="135" y1="330" x2="665" y2="330" stroke="#d4bb8e" stroke-width="6"/><line x1="400" y1="190" x2="400" y2="470" stroke="#d4bb8e" stroke-width="6"/>
+<rect x="160" y="400" width="140" height="62" rx="6" fill="#dfe8ea"/><rect x="160" y="372" width="140" height="18" fill="#c9d4d6"/><rect x="230" y="350" width="44" height="22" fill="#b9c7ca"/>
+<rect x="320" y="380" width="56" height="82" rx="6" fill="#fff" stroke="#c4cfd1" stroke-width="3"/>
+<rect x="430" y="410" width="52" height="52" rx="10" fill="#fff" stroke="#c4cfd1" stroke-width="3"/><ellipse cx="456" cy="410" rx="28" ry="9" fill="#e9f0f1"/><rect x="500" y="360" width="16" height="102" fill="#9aa3a6"/>
+<rect x="170" y="235" width="110" height="70" rx="10" fill="#c78f5a"/><rect x="290" y="250" width="70" height="55" rx="6" fill="#8fb7c8"/>
+<rect x="430" y="245" width="200" height="60" rx="12" fill="#a8c3b7"/><rect x="440" y="225" width="70" height="30" rx="8" fill="#fff"/>
+<rect x="590" y="205" width="60" height="26" rx="5" fill="#dfe6e8"/>
+<rect x="690" y="410" width="100" height="52" rx="14" fill="#3f6f8f"/><circle cx="712" cy="465" r="11" fill="#222"/><circle cx="768" cy="465" r="11" fill="#222"/><rect x="705" y="420" width="34" height="18" rx="4" fill="#cfe3ef"/>
+<rect x="30" y="410" width="10" height="52" fill="#6b4b2b"/><circle cx="35" cy="395" r="26" fill="#6f9f4a"/>
+<g class="hs on" tabindex="0" role="button" aria-label="מטבח" data-r="kitchen"><circle class="r" cx="230" cy="420" r="22"/><circle class="p" cx="230" cy="420" r="22"/><text x="230" y="420">1</text></g>
+<g class="hs" tabindex="0" role="button" aria-label="אסלה וביוב" data-r="toilet"><circle class="r" cx="456" cy="505" r="22"/><circle class="p" cx="456" cy="505" r="22"/><text x="456" y="505">2</text></g>
+<g class="hs" tabindex="0" role="button" aria-label="עליית גג ותקרה" data-r="attic"><circle class="r" cx="400" cy="140" r="22"/><circle class="p" cx="400" cy="140" r="22"/><text x="400" y="140">3</text></g>
+<g class="hs" tabindex="0" role="button" aria-label="מזגן" data-r="ac"><circle class="r" cx="620" cy="218" r="22"/><circle class="p" cx="620" cy="218" r="22"/><text x="620" y="218">4</text></g>
+<g class="hs" tabindex="0" role="button" aria-label="רכב" data-r="car"><circle class="r" cx="740" cy="385" r="22"/><circle class="p" cx="740" cy="385" r="22"/><text x="740" y="385">5</text></g>
+<g class="hs" tabindex="0" role="button" aria-label="חצר וגינה" data-r="yard"><circle class="r" cx="90" cy="510" r="22"/><circle class="p" cx="90" cy="510" r="22"/><text x="90" y="510">6</text></g>
+</svg>
+<div class="rooms-m" id="rm"></div>
+</div>
+<div class="room" aria-live="polite"><span class="tag" id="rt">1 · מטבח</span><h2 id="rh">עכבר במטבח</h2><p id="rp"></p><ul id="rl"></ul><a class="btn m" href="tel:0559706833">☎ לוכד עכשיו</a><a class="btn o" style="border-color:#fff;color:#fff" href="https://wa.me/972559378507">שליחת תמונה בוואטסאפ</a></div>
+</div></div></section>
+
+<section class="band" style="padding-top:34px"><div class="wrap"><div class="formbox"><div><h2>ספרו לנו איפה ראיתם</h2><p>משאירים פרטים, ולוכד חוזר אליכם תוך דקות – גם בלילה ובשבת.</p></div>
+<form class="form" aria-label="השארת פרטים"><input name="n" placeholder="שם" required><input name="p" type="tel" placeholder="טלפון" required inputmode="tel"><select name="w" aria-label="איפה ראיתם"><option>איפה ראיתם?</option><option>מטבח</option><option>אסלה</option><option>תקרה / עליית גג</option><option>מזגן</option><option>רכב</option><option>חצר</option></select><button class="btn t" type="submit">שלחו לוכד</button><div class="ok">✓ קיבלנו. לוכד יחזור אליכם עוד רגע.</div></form></div></div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap why"><div><h2>לוכדים, לא מרעילים</h2><p>הדברה מתאימה רק כשיש כמות גדולה מאוד של מכרסמים. בכל מצב אחר עדיף לתפוס את המכרסם ולא לחכות שימות מרעל בתוך הקיר, עם הריח שמגיע אחר כך. עכברים לומדים ממה להיזהר, ולכן מלכודות שמשאירות פגרים מאבדות מיעילותן.</p><p>אנחנו מאתרים את שביל ההליכה, לוכדים על המקום ומשחררים הרחק ממגורים. אחר כך מסבירים לכם מאיפה נכנס ואיך סוגרים את הפתח.</p>
+<div class="facts"><div><b>30 דק׳</b>זמן הגעה ממוצע</div><div><b>24/7</b>גם בלילה ובשבת</div><div><b>החל מ-400 ₪</b>מחיר התחלתי</div></div></div>
+<div class="pics"><img src="img/catch2.jpg" alt="לוכד מחזיק מכרסם שנלכד"><img src="img/hands.jpg" alt="לכידת עכבר בכפפות"></div></div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap"><h2 style="font-size:clamp(30px,3.4vw,44px);color:var(--teal2)">השירותים שלנו</h2>
+<div class="cards">
+<a href="#"><img src="img/pole2.jpg" alt="לוכדן מכרסמים"><div><h3>לוכד עכברים</h3><p>לכידה על המקום ושחרור הרחק ממגורים.</p></div></a>
+<a href="#"><img src="img/cage2.jpg" alt="חולדה בכלוב לכידה"><div><h3>לוכד חולדות</h3><p>חולדה במטבח, ברכב, במזגן או באסלה.</p></div></a>
+<a href="#"><img src="img/trap.jpg" alt="מלכודת מכרסמים"><div><h3>הדברת מכרסמים</h3><p>כשיש הרבה מכרסמים – הדברה מבוקרת.</p></div></a>
+<a href="#"><img src="img/valve.jpg" alt="שסתום אל חוזר בביוב"><div><h3>הרחקת מכרסמים</h3><p>איטום ושסתום אל חוזר, שלא יחזרו.</p></div></a>
+</div></div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap"><div class="team"><img src="img/yehuda.jpg" alt="יהודה פוזאילוב"><div><h2>הצוות שמגיע אליכם</h2><p>עוז ושגיב, לוכדי מכרסמים עם ניסיון של שנים, מגיעים עם ציוד מתאים ומטפלים בשקט ובזהירות. התוכן באתר נכתב ונבדק בהנחיית יהודה פוזאילוב.</p>
+<div class="revs" id="revs"><div class="rv"><p>שגיב טיפל לנו בבעיית מכרסמים בעליית גג אחרי שמדביר אחר לא הצליח. כבר חודשיים אין זכר לחולדות.</p><b>רום בן כהן</b></div><div class="rv"><p>באמצע הלילה ראיתי חולדה על השיש. שגיב הגיע תוך זמן קצר ולכד אותה.</p><b>אורטל קימחי</b></div><div class="rv"><p>בעלי ניסה ללכוד לבד בלי הצלחה. התקשרתי, ותוך חצי שעה העכבר נלכד.</p><b>רננה מועלם</b></div></div>
+<div class="nav"><button type="button" aria-label="הקודם" data-d="1">→</button><button type="button" aria-label="הבא" data-d="-1">←</button></div></div></div></div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap"><h2 style="font-size:clamp(30px,3.4vw,44px);color:var(--teal2)">שאלות שכולם שואלים</h2>
+<div class="faq">
+<details><summary>כמה עולה לכידת עכבר?</summary><p>החל מ-300 ₪, כולל הגעה ולכידה על המקום. המחיר נקבע מראש בטלפון, ולעסקים ולקוחות קבועים יש מחיר מיוחד.</p></details>
+<details><summary>איך יודעים אם זה עכבר או חולדה?</summary><p>לפי גודל הגללים וצורתם. צלמו ליד מטבע ושלחו בוואטסאפ – הייעוץ בחינם ובכל שעה.</p></details>
+<details><summary>מגיעים גם בלילה?</summary><p>כן. לוכד עכברים 24 שעות, כולל סופי שבוע וחגים.</p></details>
+<details><summary>האם העכבר יחזור?</summary><p>כל עוד יש לו סיבה. לכן מאתרים מה מושך אותו, ומסבירים איך לסגור את הדרך פנימה.</p></details>
+</div></div></section>
+</main>
+<footer><div class="wrap g"><div><b>הלוכד</b><ul><li><a href="tel:0559706833">055-970-6833</a></li><li><a href="#">אודות</a></li><li><a href="#">צור קשר</a></li></ul></div><div><b>שירותים</b><ul><li><a href="#">לוכד עכברים</a></li><li><a href="#">לוכד חולדות</a></li><li><a href="#">מחירון</a></li></ul></div><div><b>אזורים</b><ul><li><a href="#">תל אביב</a></li><li><a href="#">חיפה</a></li><li><a href="#">כל האזורים</a></li></ul></div><div><b>מדריכים</b><ul><li><a href="#">איך יודעים שיש עכבר</a></li><li><a href="#">שסתום אל חוזר</a></li></ul></div></div></footer>
+<div class="mbar"><a class="btn t" href="tel:0559706833">☎ חיוג</a><a class="btn m" href="https://wa.me/972559378507">וואטסאפ</a></div>
+<script>{
+const R={kitchen:['1 · מטבח','עכבר במטבח','המטבח הוא המקום הראשון שעכבר מגיע אליו, בגלל המזון והחום של המקרר והתנור.',['סימנים: גללים בארונות ובמגירות, שקיות מכורסמות','מסתתר מאחורי המקרר, התנור והמדיח','עד שמגיעים: לסגור מזון בקופסאות ולסגור את דלת המטבח']],
+toilet:['2 · אסלה וביוב','חולדה באסלה','חולדות מטפסות מהביוב דרך הצנרת, ולפעמים מופיעות פשוט בתוך האסלה.',['מיד: לסגור את המכסה ולהניח עליו משקל כבד','לא להוריד את המים ולא לנסות להוציא לבד','הפתרון לטווח ארוך: שסתום אל חוזר בצנרת']],
+attic:['3 · עליית גג ותקרה','רעשים בתקרה בלילה','שריטות וריצות בתקרה או בבוידעם הן סימן מובהק למכרסם שבנה שם קן.',['רשמו באיזו שעה ובאיזה קיר שומעים','אל תאטמו פתחים לפני הלכידה – הוא ייתקע בפנים','מאתרים את המחילה ולוכדים במלכודת מותאמת']],
+ac:['4 · מזגן','מכרסם במזגן','יחידות מזגן וחללי תעלות הם מקום חם ומוגן. ריח לא נעים מהמזגן הוא סימן מוכר.',['לא להפעיל את המזגן עד הבדיקה','סימנים: גללים ליד היחידה, חוטים מכורסמים','לוכדים ואוטמים את פתח הכניסה']],
+car:['5 · רכב','חולדה ברכב','חולדות נכנסות לתא המנוע ומכרסמות כבלים וצינורות – תיקון שעולה הרבה כסף.',['סימנים: כבלים מכורסמים, נורות אזהרה בלוח','לא להשאיר אוכל ברכב','לוכדים בתוך הרכב ובחניה סביבו']],
+yard:['6 · חצר וגינה','חולדות וחפרפרות בחצר','מחילות בדשא, ערימות עפר ופירות מכורסמים מעידים על מכרסם פעיל בגינה.',['לא להשאיר אוכל של חיות בחוץ בלילה','לפנות ערימות עצים וגזם','לוכדים ליד המחילה ומונעים חזרה לבית']]};
+const hs=[...document.querySelectorAll('.hs')],rm=document.getElementById('rm');
+Object.keys(R).forEach(k=>{const b=document.createElement('button');b.type='button';b.dataset.r=k;b.textContent=R[k][0];b.onclick=()=>show(k);rm.appendChild(b)});
+function show(k){const [t,h,p,l]=R[k];rt.textContent=t;rh.textContent=h;rp.textContent=p;rl.innerHTML=l.map(x=>'<li>'+x+'</li>').join('');hs.forEach(g=>g.classList.toggle('on',g.dataset.r===k));rm.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===k))}
+hs.forEach(g=>{g.onclick=()=>show(g.dataset.r);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(g.dataset.r)}}});show('kitchen');
+for(const f of document.querySelectorAll('form'))f.onsubmit=e=>{e.preventDefault();f.classList.add('sent')};
+const r=document.getElementById('revs');document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>r.scrollBy({left:(+b.dataset.d)*r.firstElementChild.getBoundingClientRect().width,behavior:'smooth'}));
+}</script>
+</body>
+</html>

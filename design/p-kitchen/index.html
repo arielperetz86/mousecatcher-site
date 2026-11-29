@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>חולדה במטבח – לכידה בארונות ומתחת לכיור, מ-400 ₪ | הלוכד</title>
+<meta name="description" content="חולדה במטבח או בארון מתחת לכיור? אני מגיע, מאתר את המחבוא ולוכד אותה על המקום, בלי רעל ובלי פגרים בקירות. בדרך כלל עד 30 דקות הגעה, 24/6.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+/* עמוד שירות: חולדה במטבח. רכיב ייחודי: "מפת המטבח" – בוחרים מקום במטבח ומקבלים מה בודקים שם */
+.crumbs{font-size:14px;color:#b9c6cd;margin:0 0 14px}.crumbs a{color:#fff;text-decoration:none}.crumbs a:hover{text-decoration:underline}
+.ph{background:var(--night);color:#fff;padding:34px 0 44px;position:relative;overflow:hidden}
+.ph .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center}
+.ph .kicker{color:var(--beam)}
+.ph h1{font-size:clamp(40px,5vw,64px);color:#fff;margin:6px 0 10px}
+.ph .subh{font:700 clamp(18px,1.8vw,22px) Rubik;color:var(--beam);margin:0 0 16px}
+.ph .lead{color:#dbe3e8;font-size:18px;margin:0 0 22px}
+.ph .cta{display:flex;gap:12px;flex-wrap:wrap}
+.ph figure{margin:0;position:relative;justify-self:center;width:min(100%,400px)}
+.ph figure img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:28px;border:5px solid var(--beam);transform:rotate(-2.5deg);box-shadow:14px 14px 0 rgba(255,210,74,.18)}
+.ph figure figcaption{position:absolute;bottom:-14px;inset-inline-end:18px;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:8px 14px;font:700 15px Rubik;box-shadow:5px 5px 0 var(--beam)}
+/* עד שהלוכד מגיע */
+.now{background:var(--beam);border-block:3px solid var(--ink)}
+.now .wrap{display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));gap:16px;align-items:stretch;padding-block:20px}
+.now h2{font-size:21px;align-self:center;max-width:9ch;line-height:1.15}
+.now div{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:12px 14px;font-size:15px}
+.now div b{display:block;font:800 16px Rubik}
+/* גוף */
+.pbody{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;align-items:start}
+.art h2{font-size:clamp(26px,2.6vw,34px);margin:44px 0 14px}.art h2:first-child{margin-top:0}
+.art p{font-size:18px;margin:0 0 16px}
+.art a{color:var(--act2);font-weight:700;text-decoration-thickness:2px;text-underline-offset:3px}
+.pic{margin:22px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.pic figure{margin:0}.pic img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:20px;border:3px solid var(--ink)}
+.pic figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+.aside{position:sticky;top:96px;display:grid;gap:16px}
+.toc{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:18px}
+.toc b{font:800 17px Rubik}.toc ol{margin:10px 0 0;padding:0 20px 0 0;display:grid;gap:6px;font-size:15px}.toc a{color:var(--ink)}
+/* מפת המטבח */
+.kmap{background:var(--ink);color:#fff;border-radius:26px;padding:24px;margin:26px 0;box-shadow:8px 8px 0 var(--beam)}
+.kmap h3{color:var(--beam);font-size:22px;margin:0 0 14px}
+.ktabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.ktabs button{min-height:46px;border:2px solid #3c5564;background:transparent;color:#fff;border-radius:999px;padding:0 16px;font:700 16px Rubik;cursor:pointer}
+.ktabs button[aria-pressed=true]{background:var(--beam);border-color:var(--beam);color:var(--ink)}
+.kpanel{display:grid;grid-template-columns:60px minmax(0,1fr);gap:16px;align-items:start;background:var(--night2);border-radius:18px;padding:18px}
+.kpanel i{font-style:normal;font-size:34px;width:60px;height:60px;border-radius:16px;background:var(--beam);display:grid;place-items:center}
+.kpanel p{margin:0 0 8px;color:#dbe3e8;font-size:17px}.kpanel .tip{color:var(--beam);font-weight:700;margin:0}
+.kpanel a{color:#fff}
+/* שיטות */
+.meth{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin:22px 0}
+.mcard{background:#fff;border:3px solid var(--ink);border-radius:22px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.mcard img{width:100%;aspect-ratio:16/10;object-fit:cover;border-bottom:3px solid var(--ink)}
+.mcard div{padding:18px}.mcard h3{font-size:21px;margin:0 0 8px}.mcard p{font-size:16px;margin:0 0 10px}
+.mcard .tag{display:inline-block;background:var(--beam2);border:2px solid var(--ink);border-radius:999px;padding:2px 12px;font:700 14px Rubik}
+.mcard.best{box-shadow:8px 8px 0 var(--act)}
+/* טופס בתוך העמוד */
+.inform{margin:34px 0}.inform .form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:center}
+.inform .form .fh{grid-column:1/-1;margin:0}.inform .form button{grid-column:1/-1}
+.form .fh small{display:block;font:600 15px Assistant;color:var(--mute);margin-top:4px}
+/* שאלות */
+.faqk{display:grid;gap:10px;margin-top:10px}
+.faqk details{background:#fff;border:3px solid var(--ink);border-radius:18px}
+.faqk summary{list-style:none;cursor:pointer;padding:16px 18px;font:800 18px Rubik;display:flex;justify-content:space-between;gap:12px}
+.faqk summary::after{content:"+";font-size:24px;line-height:1;color:var(--act)}.faqk details[open] summary::after{content:"–"}
+.faqk details p{padding:0 18px 16px;margin:0;font-size:17px}
+/* המלצות */
+.rk{background:var(--sand);border-block:3px dashed var(--line)}
+.rk .row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:18px}
+.rk .rv{flex:0 0 calc(50% - 8px);scroll-snap-align:start;background:#fff;border:3px solid var(--ink);border-radius:20px;padding:20px}
+.rk .rv p{margin:6px 0 10px;font-size:17px}.rk .rv b{font:800 16px Rubik}.rk .s{color:#d99a00}
+.rk .nav{display:flex;gap:10px;margin-top:14px}
+.rk .nav button{width:48px;height:48px;border-radius:50%;border:3px solid var(--ink);background:#fff;font-size:20px;cursor:pointer}
+/* עוד מקומות */
+.sib{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.sib a{display:flex;gap:14px;align-items:center;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:14px 16px;text-decoration:none;color:var(--ink);font:800 18px Rubik;transition:transform .12s}
+.sib a:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--beam)}
+.sib a i{font-style:normal;font-size:26px;width:48px;height:48px;border-radius:14px;background:var(--beam2);display:grid;place-items:center;flex:none}
+.sib a span{display:block;font:400 14px Assistant;color:var(--mute)}
+@media(max-width:1000px){.ph .wrap,.pbody{grid-template-columns:minmax(0,1fr)}.ph figure{width:min(80vw,340px)}.aside{position:static;order:-1}.aside .form{display:none}.now .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.now h2{grid-column:1/-1;max-width:none}.sib{grid-template-columns:repeat(2,minmax(0,1fr))}.rk .rv{flex-basis:86%}}
+@media(max-width:640px){.pic,.meth,.sib{grid-template-columns:minmax(0,1fr)}.inform .form{grid-template-columns:minmax(0,1fr)}.now .wrap{grid-template-columns:minmax(0,1fr)}.kpanel{grid-template-columns:minmax(0,1fr)}}
+
+.art h2{font-size:clamp(24px,2.1vw,28px);text-wrap:pretty}.art h3{text-wrap:pretty}
+.kpanel[hidden]{display:none}
+
+/* תוכן עניינים סגור כברירת מחדל */
+.toc summary{font:800 17px Rubik;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}.toc summary::-webkit-details-marker{display:none}.toc summary::after{content:"";width:10px;height:10px;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(45deg) translateY(-3px);transition:transform .2s;margin-inline-end:6px}.toc[open] summary::after{transform:rotate(-135deg) translateY(-3px)}
+
+/* מה חדש */
+.news{border:3px solid var(--ink);border-radius:22px;background:#fff;padding:20px 22px;box-shadow:6px 6px 0 var(--beam)}.news h2{margin:2px 0 14px;font-size:clamp(22px,2vw,26px)}.news ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.news li a{display:flex;flex-direction:column;gap:4px;height:100%;padding:12px 14px;border:2px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none;transition:border-color .15s}.news li a:hover{border-color:var(--act2)}.news b{font:800 16.5px Rubik}.news time{font-size:13.5px;color:var(--mute)}@media(max-width:800px){.news ol{grid-template-columns:1fr 1fr}}@media(max-width:520px){.news{padding:16px}.news ol{grid-template-columns:1fr;gap:8px}.news li a{flex-direction:row;justify-content:space-between;align-items:center}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LocalBusiness", "@id": "https://www.mousecatcher.co.il/#org", "name": "הלוכד", "url": "https://www.mousecatcher.co.il/", "telephone": "+972-55-970-6833", "areaServed": "IL", "priceRange": "₪₪"}, {"@type": "Person", "@id": "https://www.mousecatcher.co.il/#yehuda", "name": "יהודה פוזאילוב", "jobTitle": "מדביר מוסמך ועורך תוכן", "image": "https://www.mousecatcher.co.il/img/yehuda.jpg", "worksFor": {"@id": "https://www.mousecatcher.co.il/#org"}, "hasCredential": {"@type": "EducationalOccupationalCredential", "name": "רישיון מדביר במבנים ובשטח פתוח", "credentialCategory": "license", "identifier": "3639", "validFor": "P5Y", "expires": "2031-07-26", "recognizedBy": {"@type": "GovernmentOrganization", "name": "המשרד להגנת הסביבה", "url": "https://www.gov.il/he/departments/ministry_of_environmental_protection"}}, "knowsAbout": ["לכידת עכברים", "לכידת חולדות", "הדברת מכרסמים"]}, {"@type": "Article", "@id": "https://www.mousecatcher.co.il/חולדה-במטבח#article", "headline": "חולדה במטבח", "description": "חולדה במטבח או בארון מתחת לכיור? אני מגיע, מאתר את המחבוא ולוכד אותה על המקום, בלי רעל ובלי פגרים בקירות. בדרך כלל עד 30 דקות הגעה, 24/6.", "mainEntityOfPage": "https://www.mousecatcher.co.il/חולדה-במטבח", "inLanguage": "he", "datePublished": "2025-01-06", "dateModified": "2026-11-29", "author": {"@id": "https://www.mousecatcher.co.il/#yehuda"}, "reviewedBy": {"@id": "https://www.mousecatcher.co.il/#yehuda"}, "publisher": {"@id": "https://www.mousecatcher.co.il/#org"}, "image": "https://www.mousecatcher.co.il/img/lochdan.jpg"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "דף הבית", "item": "https://www.mousecatcher.co.il/"}, {"@type": "ListItem", "position": 2, "name": "לוכד חולדות", "item": "https://www.mousecatcher.co.il/לוכד-חולדות"}, {"@type": "ListItem", "position": 3, "name": "חולדה במטבח", "item": "https://www.mousecatcher.co.il/חולדה-במטבח"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "אפשר להשתמש במטבח אחרי שהייתה בו חולדה?", "acceptedAnswer": {"@type": "Answer", "text": "כן, אחרי ניקוי. זורקים כל מזון שהיה פתוח או מכורסם, מנקים את השיש והארונות עם כפפות וחומר חיטוי, ואת הגללים אוספים במגבת נייר רטובה – לא בשואב אבק ולא במטאטא, כדי לא להעלות אבק לאוויר."}}, {"@type": "Question", "name": "כמה עולה לכידת חולדה במטבח?", "acceptedAnswer": {"@type": "Answer", "text": "לכידה עולה 400-800 ₪, כולל הגעה ולכידה על המקום, ואחרי 23:00 בלילה המחיר גבוה יותר. המחיר נקבע מראש בטלפון, לפי המקום שבו החולדה נמצאת ולפי השעה."}}, {"@type": "Question", "name": "איך יודעים שזו חולדה ולא עכבר?", "acceptedAnswer": {"@type": "Answer", "text": "לפי הגללים ולפי הגודל. גללים של חולדה גדולים ועבים, בגודל של גרעין תמר, ושל עכבר קטנים כמו גרגר אורז. אם יש ספק, מצלמים ושולחים בוואטסאפ ומקבלים תשובה."}}]}]}</script>
+<style id="p2-css">.promo2{margin:24px 0;padding:20px 18px;border-radius:22px;background:linear-gradient(135deg,var(--c1,#3d6fb6),#1d2b3a);color:#fff;border:3px solid var(--ink,#1d1d1b);box-shadow:8px 8px 0 var(--c2,#e67e22);text-align:center}
+.promo2 .p2h{font:800 22px/1.3 Rubik;margin:0 0 12px}
+.promo2 .p2r{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 12px}
+.promo2 .p2p{background:#fff;color:var(--ink,#1d1d1b);border-radius:16px;padding:8px 16px;line-height:1.2}.promo2 .p2p small{display:block;font:600 14px Assistant;color:#4a5560}.promo2 .p2p b{font:900 24px Rubik;color:var(--c1,#3d6fb6)}
+.promo2 .p2l{align-self:center;background:#ffe14d;color:#1d1d1b;border-radius:12px;padding:8px 14px;font:800 16px Rubik}
+.promo2 ul{list-style:none;margin:0 auto 14px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:640px}
+.promo2 li{background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.35);border-radius:99px;padding:6px 14px;font:600 15.5px/1.4 Assistant}
+.promo2 .p2c{font:700 16px Assistant;margin:0 0 10px}
+.promo2 .p2b{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.promo2 .p2b a{display:inline-flex;align-items:center;gap:6px;padding:11px 20px;border-radius:14px;font:800 18px Rubik;text-decoration:none;border:2.5px solid #1d1d1b}
+.promo2 .p2t{background:var(--c2,#e67e22);color:#fff}.promo2 .p2w{background:#25d366;color:#0b3d1f}</style></head>
+<body>
+<main>
+<section class="ph"><div class="wrap">
+<div>
+<nav class="crumbs" aria-label="פירורי לחם"><a href="#">דף הבית</a> › <a href="#">לוכד חולדות</a> › חולדה במטבח</nav>
+<p class="kicker">לוכד חולדות</p>
+<h1>חולדה במטבח</h1>
+<p class="subh">לכידה בארונות ומתחת לכיור – בלי רעל ובלי פגרים בתוך הקירות</p>
+<p class="byline"><img src="img/yehuda.jpg" alt="" width="40" height="40"><span><a href="#editor">יהודה פוזאילוב</a>, מדביר מוסמך <span class="vchip">✔ רישיון בתוקף</span><small>עודכן 29.11.2026</small></span></p>
+<p class="lead">חולדה במטבח היא הבעיה הכי לא נעימה שיש: היא מזהמת מזון, משאירה גללים על השיש ונעלמת בכל פעם שמדליקים אור. אני מגיע, מאתר איפה היא מתחבאת ולוכד אותה על המקום, ואחר כך מראה לכם מאיפה היא נכנסה כדי שלא תחזור.</p>
+<div class="cta"><a class="btn y" href="tel:0559706833">☎ 055-970-6833</a><a class="btn w" href="https://wa.me/972559378507">שלחו תמונה בוואטסאפ</a></div>
+</div>
+<figure><img src="img/lochdan.jpg" alt="לכידת חולדה במטבח בעזרת לוכדן" width="600" height="605"><figcaption>חולדה שנלכדה במטבח</figcaption></figure>
+</div></section>
+
+<section class="now" aria-label="מה עושים עד שהלוכד מגיע"><div class="wrap">
+<h2>עד שאני מגיע:</h2>
+<div><b>סגרו את דלת המטבח</b>ושימו מגבת ברווח שמתחת לדלת.</div>
+<div><b>אל תפתחו ארונות</b>חולדה מבוהלת קופצת החוצה ועלולה לנשוך.</div>
+<div><b>הוציאו ילדים וחיות</b>מהמטבח ומהחדרים הסמוכים.</div>
+<div><b>אל תפזרו רעל</b>היא עלולה למות בתוך הקיר או מאחורי הארונות.</div>
+</div></section>
+
+<section class="band"><div class="wrap pbody">
+<article class="art">
+<h2 id="s1">למה חולדה מגיעה דווקא למטבח?</h2>
+<p>התשובה פשוטה: כי במטבח יש כל מה שהיא צריכה. מזון זמין, מים מהכיור, חום מהמקרר ומהתנור, וגם המון פינות חשוכות מאחורי הארונות. גם אם אתם שומרים על ניקיון ואורזים כל דבר בקופסה סגורה, הריחות מספיקים כדי למשוך אותה פנימה. חולדה לא צריכה הרבה: פתח בגודל של מטבע מספיק לה כדי להיכנס.</p>
+<p>ברוב המקרים היא מגיעה מאחת משתי דרכים. הראשונה היא מבחוץ – דרך חלון פתוח, רווח מתחת לדלת או חור סביב צינור שנכנס לקיר. השנייה היא מלמטה, דרך מערכת הביוב והצנרת, ואז הנקודה הראשונה שהיא מגיעה אליה היא הארון שמתחת לכיור. כדי לדעת מאיפה היא באה, אני בודק את שביל הגללים ואת סימני הכרסום, ובונה לפיהם את המסלול שלה במטבח.</p>
+
+<div class="kmap" id="s2">
+<h3>מפת המטבח: איפה היא מתחבאת?</h3>
+<div class="ktabs" id="kt">
+<button type="button" data-k="sink" aria-pressed="true">מתחת לכיור</button>
+<button type="button" data-k="fridge">מאחורי המקרר</button>
+<button type="button" data-k="oven">מאחורי התנור</button>
+<button type="button" data-k="dish">המדיח</button>
+<button type="button" data-k="pantry">ארון המזווה</button>
+</div>
+<div class="kpanel" data-k="sink"><i>🚰</i><div><p>זה המקום הראשון לבדוק. חולדה שמגיעה מהביוב עולה דרך הצנרת ונכנסת לארון שמתחת לכיור, וממנו לכל המטבח. מחפשים גללים על המדף התחתון, קרטונים מכורסמים ורווח סביב צינור הניקוז.</p><p class="tip">אם היא הגיעה מהביוב, כדאי להתקין <a href="#">שסתום אל חוזר</a> בצנרת – הוא סוגר לה את הדרך חזרה.</p></div></div><div class="kpanel" data-k="fridge" hidden><i>🧊</i><div><p>מאחורי המקרר חם, חשוך ושקט, ויש שם אבק ושאריות מזון שאף אחד לא מנקה. חולדה אוהבת לנוח שם במהלך היום. מחפשים גללים על הרצפה מאחורי המקרר ובידוד מכורסם בחלק האחורי שלו.</p><p class="tip">אל תזיזו את המקרר לבד כשהחולדה מאחוריו – היא תברח לחלל אחר ויהיה קשה יותר למצוא אותה.</p></div></div><div class="kpanel" data-k="oven" hidden><i>🔥</i><div><p>החלל שמתחת לתנור ובין התנור לארונות הוא מסתור מושלם: חם ובלי גישה מהחזית. סימנים: גללים במגירה שמתחת לתנור ושומן מכורסם בפינות.</p><p class="tip">לפני שמדליקים את התנור, בדקו שאין סימנים טריים. חולדה שנלכדה בחום יוצאת בבהלה.</p></div></div><div class="kpanel" data-k="dish" hidden><i>🍽️</i><div><p>המדיח מחובר לצנרת המים והניקוז, ולכן חולדה יכולה להגיע אליו מלמטה. גם מתקן ייבוש הכלים שליד הכיור הוא נקודה שמכרסמים אוהבים, בגלל שאריות המזון והמים.</p><p class="tip">מצאתם סימנים ליד הכלים? הוציאו אותם לשטיפה ואל תשתמשו בהם עד שהחולדה נלכדה.</p></div></div><div class="kpanel" data-k="pantry" hidden><i>🥫</i><div><p>ארון המזווה הוא חדר האוכל שלה: שקיות אורז, פסטה ודגני בוקר. סימנים: חורים בשקיות, פירורים על המדף וגללים בין המוצרים.</p><p class="tip">העבירו את המזון לקופסאות פלסטיק או זכוכית עם מכסה. שקית ניילון לא עוצרת חולדה.</p></div></div>
+</div>
+
+<aside class="promo2" aria-label="הזמנת לוכד"><p class="p2h">מצאתם חולדה שנכנסה למטבח מה עושים?</p><div class="p2r"><div class="p2l">✔ רישיון המשרד להגנת הסביבה</div></div><ul><li>הזמינו לוכד חולדות מוסמך מהרגע להרגע</li><li>מחיר הוגן</li><li>יש לי פתרון לכל בעיה - לכידה במקום!</li><li>שירות בפריסה ארצית רחבה</li></ul><p class="p2c">לייעוץ בחינם ופרטים נוספים חייגו:</p><div class="p2b"><a class="p2t" href="tel:0559706833">☎ 055-970-6833</a><a class="p2w" href="https://wa.me/972559378507">וואטסאפ</a></div></aside>
+<h2 id="s3">שתי שיטות ללכוד חולדה במטבח</h2>
+<p>בכל מטבח אני מתחיל מאותו מקום: איתור המסלול הקבוע של החולדה. גם חולדה שתקועה במטבח ולא מוצאת את הדרך החוצה שומרת על מסלול קבוע, ולפי הגללים אפשר לדעת איפה היא עוברת ואיפה היא נחה. משם בוחרים את השיטה:</p>
+<div class="meth">
+<div class="mcard best"><div><span class="tag">השיטה המועדפת</span><h3>לכידה ידנית על המקום</h3><p>מאתרים את המחבוא, מביאים את החולדה לפינה ולוכדים אותה בלוכדן עם כפפות מגן. זו הדרך המהירה ביותר, והיא לא משאירה פגרים או ריחות.</p></div></div>
+<div class="mcard"><img src="img/cabtrap.jpg" alt="חולדה שנלכדה במלכודת בארון מטבח" width="349" height="365"><div><span class="tag">כשאין גישה למחבוא</span><h3>מלכודות על המסלול</h3><p>כשהחולדה נכנסת ויוצאת דרך חור שיצרה בארון, מציבים <a href="#">מלכודת חולדות</a> בדיוק על המסלול שלה, עם פיתיון שמתאים לה, וחוזרים לבדוק. כשחולדה פיקחית מתחמקת ממלכודת רגילה, אפשר לשלב גם מלכודת דבק במקום מבוקר.</p></div></div>
+</div>
+
+<h2 id="s4">איך לוכדים חולדה בתוך ארונות המטבח?</h2>
+<p>הארונות שמתחת לכיור ובפינות המטבח הם המקום שחולדה הכי אוהבת. המקום צפוף, חשוך וקרוב למים, ולכן קשה להוציא ממנו חולדה בלי להיפגע. לפני שאני פותח את הארון אני חוסם את דרכי המילוט – הרווחים שבין הארונות לקיר והפתחים סביב הצנרת – כדי שהחולדה לא תברח אל תוך הקיר. רק אז אני פותח, מוציא את הכלים, ולוכד אותה בלוכדן.</p>
+<p>מה שלא כדאי לעשות זה לפזר <a href="#">רעל עכברים</a> בתוך הארונות. חולדה שאכלה רעל לא מתה במקום: היא בורחת למחבוא, ואחרי כמה ימים מתחיל ריח שקשה מאוד לאתר את המקור שלו. במטבח, ליד מזון וכלים, זה בדיוק מה שאתם לא רוצים.</p>
+<p>בשני המקרים, ידנית או עם מלכודת, זו עבודה למי שעושה אותה כל יום. אם יש לכם חולדה במטבח או שהיא נכנסה לתוך הארונות, בהלוכד מתמחים בדיוק בזה: אני מגיע עם הציוד המתאים, לוכד אותה במהירות ומשאיר לכם מטבח נקי ובטוח לשימוש.</p>
+<div class="pic"><figure><img src="img/dish.jpg" alt="עכבר בתוך מתקן ייבוש כלים במטבח" width="600" height="572" loading="lazy"><figcaption>עכבר שנמצא בתוך מתקן ייבוש הכלים</figcaption></figure><figure><img src="img/sink.jpg" alt="חולדה שנמצאה בארון שמתחת לכיור" width="340" height="485" loading="lazy"><figcaption>חולדה שנמצאה בארון שמתחת לכיור</figcaption></figure></div>
+
+<div class="inform"><form class="form" aria-label="הזמנת לוכד חולדות למטבח"><p class="fh">יש חולדה במטבח עכשיו?<small>משאירים פרטים, אני חוזר תוך דקות</small></p><input name="n" placeholder="שם מלא" required autocomplete="name"><input name="p" type="tel" placeholder="טלפון" required inputmode="tel"><input name="c" placeholder="עיר"><button class="btn c" type="submit">שלחו לוכד</button><div class="ok">תודה! אני חוזר אליכם בדקות הקרובות.</div></form></div>
+
+<h2 id="s5">שאלות על חולדה במטבח</h2>
+<div class="faqk">
+<details><summary>אפשר להשתמש במטבח אחרי שהייתה בו חולדה?</summary><p>כן, אחרי ניקוי. זורקים כל מזון שהיה פתוח או מכורסם, מנקים את השיש והארונות עם כפפות וחומר חיטוי, ואת הגללים אוספים במגבת נייר רטובה – לא בשואב אבק ולא במטאטא, כדי לא להעלות אבק לאוויר.</p></details>
+<details><summary>כמה עולה לכידת חולדה במטבח?</summary><p>לכידה עולה 400-800 ₪, כולל הגעה ולכידה על המקום, ואחרי 23:00 בלילה המחיר גבוה יותר. המחיר נקבע מראש בטלפון, לפי המקום שבו החולדה נמצאת ולפי השעה.</p></details>
+<details><summary>איך יודעים שזו חולדה ולא עכבר?</summary><p>לפי הגללים ולפי הגודל. גללים של חולדה גדולים ועבים, בגודל של גרעין תמר, ושל עכבר קטנים כמו גרגר אורז. אם יש ספק, מצלמים ושולחים בוואטסאפ ומקבלים תשובה.</p></details>
+</div>
+</article>
+
+<aside class="aside">
+<details class="toc"><summary>בעמוד הזה</summary><ol><li><a href="#s1">למה חולדה מגיעה למטבח</a></li><li><a href="#s2">מפת המטבח</a></li><li><a href="#s3">שיטות לכידה</a></li><li><a href="#s4">לכידה בתוך הארונות</a></li><li><a href="#s5">שאלות נפוצות</a></li></ol></details>
+<form class="form" aria-label="הזמנת לוכד"><p class="fh">לוכד בדרך <small>בדרך כלל עד 30 דקות</small></p><input name="n" placeholder="שם" required><input name="p" type="tel" placeholder="טלפון" required inputmode="tel"><button class="btn c" type="submit">חזרו אליי</button><div class="ok">תודה! חוזר אליכם מיד.</div></form>
+</aside>
+</div></section>
+
+<section class="band rk"><div class="wrap"><p class="kicker">ממטבחים אמיתיים</p><h2>מה אומרים מי שמצאו חולדה במטבח</h2>
+<div class="row" id="rr">
+<div class="rv"><span class="s">★★★★★</span><p>באמצע הלילה שמעתי רעש במטבח וראיתי חולדה ענקית על השיש. שגיב הגיע תוך זמן קצר, לכד אותה, עשה סריקה והשאיר 2 מלכודות למקרה שיש עוד. הכול בחיוך ובמחיר הוגן.</p><b>אורטל קימחי</b></div>
+<div class="rv"><span class="s">★★★★★</span><p>הייתי בבית עם תינוק וראיתי גללים במטבח. שלחתי וואטסאפ, זיהיתם מיד שזו חולדה, ואחרי 20 דקות שגיב הגיע ומצא אותה בין ארונות המטבח.</p><b>שרון סויסה</b></div>
+<div class="rv"><span class="s">★★★★★</span><p>היה לנו עכבר בבית ולא ידעתי מה לעשות. עוז הגיע תוך פחות מחצי שעה ולכד את העכבר תוך כמה דקות. מקצוען.</p><b>אוסנת רחמים</b></div>
+</div>
+<div class="nav"><button type="button" aria-label="הקודם" data-d="1">→</button><button type="button" aria-label="הבא" data-d="-1">←</button></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap"><div class="editor" id="editor">
+<img class="ed-ph" src="img/yehuda.jpg" alt="יהודה פוזאילוב מדביר מוסמך" width="120" height="120" loading="lazy">
+<div><p class="ed-k">נכתב על ידי</p><h2>יהודה פוזאילוב</h2><p class="ed-role">מדביר מוסמך · רישיון מס׳ 3639 · אוהב ללכוד מכרסמים :)</p>
+<p>אני עובד בלכידה והדברה של מכרסמים בדירות, בבתים פרטיים, בעסקים ובבנייני מגורים, ואני אוהב את העבודה הזאת באמת. אין הרגשה טובה יותר מלהגיע לבית שבו אנשים לא ישנו כל הלילה בגלל רעשים בתקרה, ולצאת משם כשהבעיה פתורה והם רגועים.</p>
+<p>ברעלים אני משתמש רק כשבאמת צריך: כשיש כמות גדולה של מכרסמים או כשאין דרך ללכוד. גם אז זה נעשה בתיבות האכלה נעולות ובחומרים מאושרים, במקומות שילדים וחיות מחמד לא מגיעים אליהם, ולעולם לא בתוך המטבח או ליד מזון. אני נשוי ואבא לשלושה, אז בטיחות בבית היא דבר שאני לוקח אישית.</p>
+<p>כל עמוד באתר עובר אצלי לפני שהוא עולה: אני בודק שהשיטות, ההמלצות והאזהרות נכונות ומתאימות למה שאני פוגש בשטח.</p></div>
+<button class="ed-lic" type="button" data-lic><img src="img/license-yehuda.jpg" alt="רישיון מדביר של יהודה פוזאילוב" width="900" height="573" loading="lazy"><span><b>רישיון מדביר במבנים ובשטח פתוח</b>המשרד להגנת הסביבה · בתוקף עד 07/2031 · לחצו להגדלה</span></button>
+</div></div></section>
+<section class="band newsband" style="padding-top:0"><div class="wrap"><div class="news"><p class="kicker">עמודים שעודכנו לאחרונה</p><h2>מה חדש באתר</h2><ol><li><a href="/doc/הדברת-חולדות"><b>הדברת חולדות</b><time datetime="2026-03-19">עודכן 19.03.2026</time></a></li><li><a href="/doc/הדברת-עכברים"><b>הדברת עכברים</b><time datetime="2026-03-16">עודכן 16.03.2026</time></a></li><li><a href="/doc/אודות"><b>אודות</b><time datetime="2026-02-23">עודכן 23.02.2026</time></a></li><li><a href="/doc/נשיכת-חולדה"><b>נשיכת חולדה</b><time datetime="2026-02-17">עודכן 17.02.2026</time></a></li><li><a href="/doc/קקי-של-עכבר-או-חולדה"><b>קקי של עכבר או חולדה</b><time datetime="2026-02-08">עודכן 08.02.2026</time></a></li><li><a href="/doc/חולדה-במזגן"><b>חולדה במזגן</b><time datetime="2026-02-08">עודכן 08.02.2026</time></a></li></ol></div></div></section>
+
+
+
+<section class="band"><div class="wrap"><p class="kicker">לוכד חולדות</p><h2>החולדה במקום אחר בבית?</h2>
+<div class="sib">
+<a href="#"><i>🚽</i><div>חולדה באסלה<span>מה עושים ברגע הראשון</span></div></a>
+<a href="#"><i>❄️</i><div>חולדה במזגן<span>ריח, רעשים וגללים ליד היחידה</span></div></a>
+<a href="#"><i>🧱</i><div>חולדה בקיר<span>שריטות בלילה מתוך הקיר</span></div></a>
+<a href="#"><i>🏠</i><div>חולדה בתקרה<span>רעשי ריצה מעל הראש</span></div></a>
+<a href="#"><i>🚗</i><div>חולדה ברכב<span>כבלים מכורסמים בתא המנוע</span></div></a>
+<a href="#"><i>🪴</i><div>חולדה במרפסת<span>בעציצים ובין הארגזים</span></div></a>
+</div></div></section>
+</main>
+<script src="common.js"></script>
+<script>{
+const tb=[...document.querySelectorAll('#kt button')];
+const sh=k=>{document.querySelectorAll('.kpanel[data-k]').forEach(x=>x.hidden=x.dataset.k!==k);tb.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k))};
+tb.forEach(b=>b.onclick=()=>sh(b.dataset.k));sh('sink');
+const r=document.getElementById('rr');document.querySelectorAll('.rk .nav button').forEach(b=>b.onclick=()=>r.scrollBy({left:(+b.dataset.d)*r.firstElementChild.getBoundingClientRect().width,behavior:'smooth'}));
+}</script>
+</body>
+</html>
