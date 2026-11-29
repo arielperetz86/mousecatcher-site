@@ -8,6 +8,17 @@ function enc($p) { return implode('/', array_map('rawurlencode', explode('/', $p
 function go($p, $qs) { header('Location: ' . enc($p) . ($qs ? '?' . $qs : ''), true, 301); exit; }
 if ($host === 'mousecatcher.co.il') { header('Location: https://www.mousecatcher.co.il' . $uri, true, 301); exit; }
 if ($path === '/lead') { require __DIR__ . '/_app/lead.php'; exit; }
+if ($path === '/admin' || strpos($path, '/admin/') === 0) { require __DIR__ . '/_app/admin.php'; exit; }
+// הפניות 301 מכתובות המערכת הישנה (ArtVision)
+$legacy = ['/legal/privacypolicy' => '/doc/מדיניות-פרטיות', '/legal/termsofuse' => '/doc/תנאי-שימוש', '/legal/regulation' => '/doc/תנאי-שימוש', '/לוכד-' => '/', '/default.aspx' => '/', '/home' => '/', '/home/default.aspx' => '/'];
+$lp = rtrim($path, '/'); if ($lp === '') $lp = '/';
+if (isset($legacy[$lp])) go($legacy[$lp], null);
+if (stripos($path, '/home/doc.aspx') === 0 || stripos($path, '/home/') === 0 || preg_match('~\.aspx$~i', $path)) {
+    parse_str((string) $qs, $q); $c = $q['mCatID'] ?? ''; $i = $q['icID'] ?? '';
+    $map = ['75002' => '/doc/מדיניות-פרטיות', '75001' => '/doc/תנאי-שימוש', '75003' => '/doc/תנאי-שימוש', '80' => '/אזורי-שירות', '81' => '/בלוג', '75' => '/המלצות', '51' => '/צור-קשר'];
+    $ic = ['194' => '/הדברת-מכרסמים', '196' => '/הרחקת-מכרסמים', '195' => '/לוכד-חולדות', '197' => '/מחירון', '202' => '/אזורי-שירות', '201' => '/בלוג'];
+    go($ic[$i] ?? ($map[$c] ?? '/'), null);
+}
 if (strpos($path, '..') !== false || strpos($path, "\0") !== false) { $path = '/__none'; }
 if (preg_match('~^(.*)/index\.(html?|php)$~u', $path, $m)) go($m[1] === '' ? '/' : $m[1], $qs);
 if ($path !== '/' && substr($path, -1) === '/') go(rtrim($path, '/'), $qs);
