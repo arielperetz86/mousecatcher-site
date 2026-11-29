@@ -40,8 +40,8 @@ def price_fix(c):
     if not re.search(r'\d{2,}\s*(₪|ש"ח|שח|שקל)', t): return c
     n = [int(x) for x in re.findall(r'\d{2,}', t)]
     if len(n) >= 2 and re.search(r'\d\s*[-–]\s*\d', t):
-        lo = max(n[0], 400); hi = max(n[1], lo + 100); return f'{lo:,}–{hi:,}\u00a0₪'
-    return f'החל\u00a0מ-{max(n[0], 400):,}\u00a0₪'
+        lo = max(n[0], 350); hi = max(n[1], lo + 100); return f'{lo:,}–{hi:,}\u00a0₪'
+    return f'החל\u00a0מ-{max(n[0], 350):,}\u00a0₪'
 def short(x): return len(x) < 48 and not x.rstrip().endswith(('.', '!', ':'))
 def find_table(r):
     for j in range(len(r) - 5):

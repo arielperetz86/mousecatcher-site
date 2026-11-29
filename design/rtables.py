@@ -36,7 +36,7 @@ if False:
 TXT = [('עולה בדרך כלל 500 ₪', 'עולה בדרך כלל 500–600 ₪'), ('היא 850 ₪ + מע״מ', 'מתחילה מ-850 ₪ + מע״מ'), ('עלתה 1,200 ₪ + מע״מ', 'עלתה 1,200–1,500 ₪ + מע״מ')]
 def prices(doc):
     def f(m):
-        v = max(int(m.group(1).replace(',', '')), 400)
+        v = max(int(m.group(1).replace(',', '')), 350)
         return f'>החל\u00a0מ-{v:,}\u00a0₪<'
     doc = re.sub(r'>\s*(\d[\d,]{2,5})\s*(?:₪|ש&quot;ח|ש"ח|ש״ח)\s*<(?!/b>\s*<[^>]*>\s*מחיר התחלתי)', f, doc)
     for a, b in TXT: doc = doc.replace(a, b)
