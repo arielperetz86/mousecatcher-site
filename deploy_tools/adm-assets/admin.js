@@ -4,7 +4,21 @@
 
   // חיפוש ברשימת העמודים
   const pq = $('#pq');
-  if (pq) pq.addEventListener('input', () => { const q = pq.value.trim().toLowerCase(); $$('tr[data-q]').forEach(r => r.hidden = q && !r.dataset.q.includes(q)); });
+  if (pq) pq.addEventListener('input', () => { const q = pq.value.trim().toLowerCase(); let n = 0; $$('[data-q]').forEach(r => { r.hidden = !!q && !r.dataset.q.includes(q); if (!r.hidden) n++; }); const e = $('#pnone'); if (e) e.hidden = n > 0; });
+
+  // לידים: חיפוש, סימון הכל, פעולות על המסומנים
+  const lq = $('#lq');
+  if (lq) lq.addEventListener('input', () => { const q = lq.value.trim().toLowerCase(); $$('.lead[data-q]').forEach(r => r.hidden = !!q && !r.dataset.q.includes(q)); });
+  const lbulk = $('.lbulk'), lall = $('#lall');
+  const syncBulk = () => { const n = $$('.lead input[name="ids[]"]:checked').length; if (lbulk) lbulk.hidden = n === 0; };
+  if (lall) lall.addEventListener('change', () => { $$('.lead:not([hidden]) input[name="ids[]"]').forEach(c => c.checked = lall.checked); syncBulk(); });
+  document.addEventListener('change', e => { if (e.target.matches('.lead input[name="ids[]"]')) syncBulk(); });
+
+  // אישור לפני מחיקה
+  document.addEventListener('click', e => { const b = e.target.closest('[data-confirm]'); if (b && !confirm(b.dataset.confirm)) e.preventDefault(); });
+
+  // הודעת "נשמר" נעלמת לבד
+  const toast = $('.toast'); if (toast) setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 700); }, 6000);
 
   // מונים ותצוגת גוגל
   const upd = () => {

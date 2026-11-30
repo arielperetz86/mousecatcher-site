@@ -18,13 +18,33 @@ function page($title, $html, $wide = false) {
        . '<link rel="stylesheet" href="/adm-assets/admin.css?v=' . @filemtime(ROOT . '/adm-assets/admin.css') . '"></head><body>';
     if (ok()) {
         global $sub; $cur = explode('/', (string) $sub)[0];
-        $nav = ['' => ['עמודים', '📄'], 'menu' => ['תפריט', '☰'], 'leads' => ['לידים', '📥'], 'settings' => ['הגדרות', '⚙️']];
+        $nl = leads_new_count();
+        $nav = ['' => ['ראשי', '🏠'], 'pages' => ['עמודים', '📄'], 'leads' => ['לידים' . ($nl ? ' <i class="bdg">' . $nl . '</i>' : ''), '📥'], 'menu' => ['תפריט', '☰'], 'settings' => ['הגדרות', '⚙️']];
         echo '<header class="ah"><a class="ah-logo" href="/admin">ניהול <b>הלוכד</b></a><nav>';
-        foreach ($nav as $k => $v) echo '<a href="/admin' . ($k ? '/' . $k : '') . '"' . (($cur === $k || ($k === '' && $cur === 'edit')) ? ' class="on"' : '') . '><span aria-hidden="true">' . $v[1] . '</span>' . $v[0] . '</a>';
+        foreach ($nav as $k => $v) echo '<a href="/admin' . ($k ? '/' . $k : '') . '"' . (($cur === $k || ($k === 'pages' && $cur === 'edit')) ? ' class="on"' : '') . '><span aria-hidden="true">' . $v[1] . '</span>' . $v[0] . '</a>';
         echo '</nav><div class="ah-end"><a href="/" target="_blank">לאתר ↗</a><a href="/admin/logout">יציאה</a></div></header>';
     }
     echo '<main class="am' . ($wide ? ' wide' : '') . '"><h1>' . h($title) . '</h1>' . $html . '</main><script src="/adm-assets/admin.js?v=' . @filemtime(ROOT . '/adm-assets/admin.js') . '"></script></body></html>'; exit;
 }
+
+// ── לידים: סטטוס (חדש / טופל), סל מחזור ומחיקה ─────────────────
+const LEADS = DATA . '/leads.csv.php';
+const LMETA = DATA . '/leads-meta.json.php';
+function leads_load() { $rows = []; if (is_file(LEADS) && ($fp = fopen(LEADS, 'r'))) { fgets($fp); while (($r = fgetcsv($fp)) !== false) if (count($r) >= 3) $rows[] = $r; fclose($fp); } return $rows; }
+function lead_id($r) { return substr(sha1(implode("\x1f", $r)), 0, 12); }
+function lmeta() { if (!is_file(LMETA)) return []; $j = json_decode(preg_replace('~^<\?php exit; \?>\n~', '', (string) file_get_contents(LMETA)), true); return is_array($j) ? $j : []; }
+function lmeta_save($m) { file_put_contents(LMETA, "<?php exit; ?>\n" . json_encode($m, JSON_UNESCAPED_UNICODE), LOCK_EX); }
+function leads_purge($ids) { // מחיקה לצמיתות מהקובץ
+    if (!$ids || !is_file(LEADS)) return 0;
+    $fp = fopen(LEADS, 'c+'); if (!$fp) return 0; flock($fp, LOCK_EX);
+    $head = fgets($fp); $keep = []; $n = 0;
+    while (($r = fgetcsv($fp)) !== false) { if (count($r) >= 3 && isset($ids[lead_id($r)])) { $n++; continue; } $keep[] = $r; }
+    ftruncate($fp, 0); rewind($fp); fwrite($fp, $head ?: "<?php exit; ?>\n"); foreach ($keep as $r) fputcsv($fp, $r);
+    fflush($fp); flock($fp, LOCK_UN); fclose($fp); return $n;
+}
+function leads_new_count() { $m = lmeta(); $n = 0; foreach (leads_load() as $r) { $x = $m[lead_id($r)] ?? []; if (empty($x['done']) && empty($x['trash'])) $n++; } return $n; }
+function wa_link($ph) { $d = preg_replace('/\D/', '', (string) $ph); if (strpos($d, '0') === 0) $d = '972' . substr($d, 1); return 'https://wa.me/' . $d; }
+
 $path = rawurldecode(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/');
 $sub = trim(substr($path, 6), '/');
 $auth = DATA . '/admin-pass.php';
@@ -72,17 +92,67 @@ if ($sub === 'settings') {
         . '<p style="margin:0 0 12px;font-size:.9rem">שליחה אחרונה: ' . $last . '</p><button>שמירה</button></form>');
 }
 if ($sub === 'leads') {
-    $rows = [];
-    $f = DATA . '/leads.csv.php';
-    if (is_file($f)) { $fp = fopen($f, 'r'); fgets($fp); while (($r = fgetcsv($fp)) !== false) $rows[] = $r; fclose($fp); }
-    $rows = array_reverse($rows);
+    $m = lmeta(); $msg = '';
+    // ניקוי אוטומטי: מה שבסל מחזור יותר מ-30 יום נמחק לצמיתות
+    $old = []; foreach ($m as $id => $x) if (!empty($x['trash']) && $x['trash'] < time() - 30 * 86400) $old[$id] = 1;
+    if ($old) { leads_purge($old); foreach ($old as $id => $_) unset($m[$id]); lmeta_save($m); }
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        chk('leads');
+        [$act, $one] = array_pad(explode(':', (string) ($_POST['one'] ?? $_POST['bulk'] ?? '')), 2, '');
+        $ids = $one !== '' ? [$one] : array_map('strval', (array) ($_POST['ids'] ?? []));
+        $ids = array_values(array_filter($ids, fn($i) => preg_match('/^[a-f0-9]{12}$/', $i)));
+        if ($act === 'empty') { foreach ($m as $id => $x) if (!empty($x['trash'])) $ids[] = $id; }
+        $n = count($ids);
+        if (!$n) $msg = '<div class="note bad">לא סומן אף ליד.</div>';
+        elseif ($act === 'done' || $act === 'undone') { foreach ($ids as $id) { if ($act === 'done') $m[$id]['done'] = time(); else unset($m[$id]['done']); } lmeta_save($m); $msg = '<div class="note ok toast">✅ ' . ($act === 'done' ? 'סומן כטופל' : 'הוחזר ל"חדש"') . ($n > 1 ? ' (' . $n . ' לידים)' : '') . '</div>'; }
+        elseif ($act === 'del') { foreach ($ids as $id) $m[$id]['trash'] = time(); lmeta_save($m); $msg = '<div class="note ok toast">🗑 ' . ($n > 1 ? $n . ' לידים הועברו' : 'הליד הועבר') . ' לסל המחזור. אפשר לשחזר עד 30 יום.</div>'; }
+        elseif ($act === 'restore') { foreach ($ids as $id) unset($m[$id]['trash']); lmeta_save($m); $msg = '<div class="note ok toast">↩️ שוחזר' . ($n > 1 ? 'ו ' . $n . ' לידים' : '') . '.</div>'; }
+        elseif ($act === 'purge' || $act === 'empty') { $set = array_fill_keys($ids, 1); leads_purge($set); foreach ($ids as $id) unset($m[$id]); lmeta_save($m); $msg = '<div class="note ok toast">נמחק לצמיתות' . ($n > 1 ? ' (' . $n . ')' : '') . '.</div>'; }
+    }
+    $f = in_array($_GET['f'] ?? '', ['new', 'done', 'trash'], true) ? $_GET['f'] : 'all';
+    $all = array_reverse(leads_load()); $cnt = ['all' => 0, 'new' => 0, 'done' => 0, 'trash' => 0]; $show = [];
+    foreach ($all as $r) {
+        $id = lead_id($r); $x = $m[$id] ?? []; $st = !empty($x['trash']) ? 'trash' : (!empty($x['done']) ? 'done' : 'new');
+        $cnt[$st]++; if ($st !== 'trash') $cnt['all']++;
+        if ($f === $st || ($f === 'all' && $st !== 'trash')) $show[] = [$id, $r, $st];
+    }
     if (($_GET['x'] ?? '') === 'csv') {
         header('Content-Type: text/csv; charset=utf-8'); header('Content-Disposition: attachment; filename="mousecatcher-leads.csv"');
-        echo "\xEF\xBB\xBF"; $o = fopen('php://output', 'w'); fputcsv($o, ['זמן', 'שם', 'טלפון', 'עיר', 'מה מצאו', 'עמוד', 'מייל נשלח']); foreach ($rows as $r) fputcsv($o, $r); exit;
+        echo "\xEF\xBB\xBF"; $o = fopen('php://output', 'w'); fputcsv($o, ['זמן', 'שם', 'טלפון', 'עיר', 'מה מצאו', 'עמוד', 'מייל נשלח', 'מצב']);
+        foreach ($show as [$id, $r, $st]) fputcsv($o, array_merge(array_pad($r, 7, ''), [['new' => 'חדש', 'done' => 'טופל', 'trash' => 'בסל המחזור'][$st]])); exit;
     }
-    $t = '<p><a href="/admin/leads?x=csv">ייצוא לאקסל</a></p><div class="wrap"><table><tr><th>זמן</th><th>שם</th><th>טלפון</th><th>עיר</th><th>מה מצאו</th><th>עמוד</th><th>מייל</th></tr>';
-    foreach ($rows as $r) $t .= '<tr><td>' . h($r[0] ?? '') . '</td><td>' . h($r[1] ?? '') . '</td><td><a href="tel:' . h(preg_replace('/\D/', '', $r[2] ?? '')) . '">' . h($r[2] ?? '') . '</a></td><td>' . h($r[3] ?? '') . '</td><td>' . h($r[4] ?? '') . '</td><td>' . h($r[5] ?? '') . '</td><td>' . (($r[6] ?? '') === '1' ? 'נשלח' : 'לא נשלח') . '</td></tr>';
-    page('לידים מהטפסים (' . count($rows) . ')', $rows ? $t . '</table></div>' : '<p>עדיין אין לידים.</p>');
+    $tabs = ['all' => 'כל הלידים', 'new' => 'חדשים', 'done' => 'טופלו', 'trash' => '🗑 סל מחזור'];
+    $t = '<div class="ltabs">'; foreach ($tabs as $k => $lab) $t .= '<a href="/admin/leads' . ($k === 'all' ? '' : '?f=' . $k) . '"' . ($f === $k ? ' class="on"' : '') . '>' . $lab . ' <i>' . $cnt[$k] . '</i></a>'; $t .= '</div>';
+    $t .= '<form method="post" id="leadsform"><input type="hidden" name="tk" value="' . tk('leads') . '">';
+    if ($show) {
+        $t .= '<div class="lbar"><input type="search" id="lq" placeholder="🔎 חיפוש לפי שם, טלפון או עיר…" aria-label="חיפוש ליד">'
+            . '<label class="chk selall"><input type="checkbox" id="lall"> סימון הכל</label><span class="lbulk" hidden>'
+            . ($f === 'trash'
+                ? '<button name="bulk" value="restore:" class="btn-sec">↩️ שחזור המסומנים</button><button name="bulk" value="purge:" class="btn-del" data-confirm="למחוק לצמיתות את הלידים המסומנים? אי אפשר לשחזר אותם אחר כך.">מחיקה לצמיתות</button>'
+                : '<button name="bulk" value="done:" class="btn-sec">✔ סימון כטופלו</button><button name="bulk" value="del:" class="btn-del" data-confirm="להעביר את הלידים המסומנים לסל המחזור?">🗑 מחיקת המסומנים</button>')
+            . '</span><a class="btn-sec xl" href="/admin/leads?x=csv' . ($f === 'all' ? '' : '&f=' . $f) . '">⬇ ייצוא לאקסל</a></div><div class="leads">';
+        foreach ($show as [$id, $r, $st]) {
+            [$tm, $nm, $ph, $city, $what, $pg, $ml] = array_pad($r, 7, '');
+            $tel = preg_replace('/[^\d+]/', '', $ph);
+            $t .= '<article class="lead ' . $st . '" data-q="' . h(mb_strtolower($nm . ' ' . $ph . ' ' . $city . ' ' . $what . ' ' . $pg)) . '">'
+                . '<label class="lsel" title="סימון"><input type="checkbox" name="ids[]" value="' . $id . '" aria-label="סימון הליד של ' . h($nm) . '"></label>'
+                . '<div class="lmain"><div class="lh"><b>' . h($nm ?: 'ללא שם') . '</b><span class="lst">' . ['new' => '🟡 חדש', 'done' => '✅ טופל', 'trash' => '🗑 בסל המחזור'][$st] . '</span><span class="ltm">' . h($tm) . '</span></div>'
+                . '<div class="linfo"><a class="lph" href="tel:' . h($tel) . '">' . h($ph) . '</a>' . ($city !== '' ? '<span>📍 ' . h($city) . '</span>' : '') . ($what !== '' ? '<span>🔍 ' . h($what) . '</span>' : '') . ($pg !== '' ? '<span>📄 ' . h($pg) . '</span>' : '') . '<span class="muted">' . ($ml === '1' ? 'נשלח למייל' : 'לא נשלח למייל') . '</span></div></div>'
+                . '<div class="lact">';
+            if ($st === 'trash') {
+                $t .= '<button name="one" value="restore:' . $id . '" class="btn-sec">↩️ שחזור</button><button name="one" value="purge:' . $id . '" class="btn-del" data-confirm="למחוק לצמיתות את הליד של ' . h($nm) . '? אי אפשר לשחזר אחר כך.">מחיקה לצמיתות</button>';
+            } else {
+                $t .= '<a class="btn-sec" href="tel:' . h($tel) . '">📞 התקשרות</a><a class="btn-sec wa" href="' . h(wa_link($ph)) . '" target="_blank" rel="noopener">💬 וואטסאפ</a>'
+                    . ($st === 'new' ? '<button name="one" value="done:' . $id . '" class="btn-sec">✔ טופל</button>' : '<button name="one" value="undone:' . $id . '" class="btn-sec">↺ החזרה לחדש</button>')
+                    . '<button name="one" value="del:' . $id . '" class="btn-del" data-confirm="להעביר את הליד של ' . h($nm) . ' לסל המחזור?">🗑 מחיקה</button>';
+            }
+            $t .= '</div></article>';
+        }
+        $t .= '</div>' . ($f === 'trash' ? '<p class="muted">לידים בסל המחזור נמחקים לצמיתות אחרי 30 יום. <button name="bulk" value="empty:" class="linkbtn" data-confirm="לרוקן את סל המחזור? כל הלידים שבו יימחקו לצמיתות.">ריקון סל המחזור</button></p>' : '');
+    } else {
+        $t .= '<div class="empty">' . ['all' => 'עדיין אין לידים. כשמישהו ישאיר פרטים באתר – הוא יופיע כאן.', 'new' => '👏 אין לידים חדשים שמחכים לטיפול.', 'done' => 'עוד לא סימנתם לידים כ"טופל".', 'trash' => 'סל המחזור ריק.'][$f] . '</div>';
+    }
+    page('לידים מהאתר', $msg . $t . '</form>');
 }
 
 function pages() {
@@ -96,6 +166,19 @@ function pages() {
         $out[$rel] = ['path' => $rel, 'title' => html_entity_decode($m[1] ?? $rel, ENT_QUOTES, 'UTF-8'), 'h1' => trim(html_entity_decode(strip_tags($hh[1] ?? ''), ENT_QUOTES, 'UTF-8')), 'mtime' => $f->getMTime(), 'noindex' => strpos($s, '<meta name="robots" content="noindex') !== false];
     }
     ksort($out); return $out;
+}
+function hist_save($f, $hk) { // שמירת גרסה – שם ייחודי גם כששומרים פעמיים באותה שנייה
+    @mkdir(DATA . '/history', 0750, true); $t = time();
+    while (is_file(DATA . '/history/' . date('Ymd-His', $t) . '-' . $hk . '.html.php')) $t++;
+    copy($f, DATA . '/history/' . date('Ymd-His', $t) . '-' . $hk . '.html.php');
+}
+function hist_box($p, $hk) {
+    $fs = glob(DATA . '/history/*-' . $hk . '.html.php') ?: []; rsort($fs); $fs = array_slice($fs, 0, 8);
+    $o = '<section class="card"><h2>גרסאות קודמות</h2><p class="hint">טעיתם? אפשר להחזיר את העמוד למצב שהיה לפני שמירה.</p>';
+    if (!$fs) return $o . '<p class="muted">עוד אין גרסאות קודמות – הן נשמרות אוטומטית בכל שמירה.</p></section>';
+    $o .= '<ul class="hist">';
+    foreach ($fs as $f) { $b = basename($f); $d = DateTime::createFromFormat('Ymd-His', substr($b, 0, 15)); $o .= '<li><span>' . ($d ? $d->format('d.m.Y H:i') : h($b)) . '</span><button type="submit" form="restoreform" name="restore" value="' . h($b) . '" class="linkbtn" data-confirm="להחזיר את העמוד לגרסה מ-' . ($d ? $d->format('d.m.Y H:i') : '') . '?">↩️ החזרה לגרסה זו</button></li>'; }
+    return $o . '</ul></section>';
 }
 function pfile($p) { if (strpos($p, '..') !== false) return null; $f = ROOT . '/p' . ($p === '/' ? '' : $p) . '/index.html'; return is_file($f) ? $f : null; }
 function purl($p) { return $p === '/' ? '/' : implode('/', array_map('rawurlencode', explode('/', $p))); }
@@ -119,11 +202,18 @@ if ($sub === 'upload') {
 if ($sub === 'edit') {
     $p = (string) ($_GET['p'] ?? ''); $f = pfile($p);
     if (!$f) page('לא נמצא', '<p>העמוד לא נמצא.</p>');
-    $s = file_get_contents($f); $msg = '';
-    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $s = file_get_contents($f); $msg = ''; $hk = substr(md5($p), 0, 8);
+    if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['restore'])) {
         chk('edit|' . $p);
-        @mkdir(DATA . '/history', 0750, true);
-        copy($f, DATA . '/history/' . date('Ymd-His') . '-' . substr(md5($p), 0, 8) . '.html.php');
+        $rf = DATA . '/history/' . basename((string) $_POST['restore']);
+        if (substr(basename($rf), -18) === '-' . $hk . '.html.php' && is_file($rf)) {
+            $snap = file_get_contents($rf); hist_save($f, $hk);
+            file_put_contents($f, $snap); $s = file_get_contents($f);
+            $msg = '<div class="note ok toast">↩️ העמוד הוחזר לגרסה הקודמת. (הגרסה שהייתה לפני כן נשמרה גם היא ברשימת הגרסאות.) <a href="' . h(purl($p)) . '" target="_blank">לצפייה ↗</a></div>';
+        }
+    } elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        chk('edit|' . $p);
+        hist_save($f, $hk);
         $title = trim((string) $_POST['title']); $desc = trim(preg_replace('~\s+~u', ' ', (string) $_POST['desc'])); $h1 = trim((string) $_POST['h1']); $main = str_replace("\r\n", "\n", (string) $_POST['main']);
         $s = preg_replace('~<title>.*?</title>~s', '<title>' . h($title) . '</title>', $s, 1);
         $s = preg_replace('~(<meta name="description" content=")[^"]*(")~', '${1}' . h($desc) . '$2', $s, 1);
@@ -142,26 +232,26 @@ if ($sub === 'edit') {
             $s = preg_replace('~(עודכן\s*)\d{2}\.\d{2}\.\d{4}~u', '${1}' . $dv, $s, 1);
         }
         $okw = file_put_contents($f, $s) !== false;
-        $msg = $okw ? '<div class="note ok">✅ העמוד עודכן.' . (!empty($_POST['bump']) ? ' תאריך העדכון עודכן להיום.' : ' תאריך העדכון לא השתנה.') . ' <a href="' . h(purl($p)) . '" target="_blank">לצפייה בעמוד ↗</a></div>' : '<div class="note bad">השמירה נכשלה.</div>';
+        $msg = $okw ? '<div class="note ok toast">✅ נשמר! העמוד באתר עודכן.' . (!empty($_POST['bump']) ? ' תאריך העדכון עודכן להיום.' : ' תאריך העדכון לא השתנה.') . ' <a href="' . h(purl($p)) . '" target="_blank">לצפייה בעמוד ↗</a></div>' : '<div class="note bad">השמירה נכשלה.</div>';
     }
     preg_match('~<title>(.*?)</title>~s', $s, $t); preg_match('~<meta name="description" content="([^"]*)"~', $s, $d); preg_match('~<h1[^>]*>(.*?)</h1>~s', $s, $hh); preg_match('~<main[^>]*>(.*)</main>~s', $s, $mm);
     $v = fn($x) => h(html_entity_decode(strip_tags($x ?? ''), ENT_QUOTES, 'UTF-8'));
     $noi = strpos($s, '<meta name="robots" content="noindex') !== false;
     $url = 'www.mousecatcher.co.il' . ($p === '/' ? '' : ' › ' . implode(' › ', array_filter(explode('/', $p))));
-    $html = $msg . '<form method="post" class="edit" id="editform"><input type="hidden" name="tk" value="' . tk('edit|' . $p) . '">'
-        . '<div class="ed-main"><input type="hidden" name="h1o" value="' . $v($hh[1] ?? '') . '"><input class="h1in" name="h1" value="' . $v($hh[1] ?? '') . '" placeholder="כותרת ראשית של העמוד (H1)" aria-label="כותרת ראשית (H1)">'
+    $html = $msg . '<p class="back"><a href="/admin/pages">→ חזרה לרשימת העמודים</a></p><form method="post" class="edit" id="editform"><input type="hidden" name="tk" value="' . tk('edit|' . $p) . '">'
+        . '<div class="ed-main"><input type="hidden" name="h1o" value="' . $v($hh[1] ?? '') . '"><input class="h1in" name="h1" value="' . $v($hh[1] ?? '') . '" placeholder="הכותרת הגדולה של העמוד" aria-label="הכותרת הגדולה של העמוד"><p class="hint">👆 הכותרת הגדולה שמופיעה בראש העמוד. 👇 מתחת: תוכן העמוד – כותבים ומעצבים בדיוק כמו בוורד. להוספת תמונה: לוחצים על סמל התמונה בסרגל או פשוט גוררים תמונה לתוך הטקסט.</p>'
         . '<textarea id="ed" name="main" data-upload-tk="' . h(tk('upload')) . '">' . h($mm[1] ?? '') . '</textarea></div>'
         . '<aside class="ed-side">'
         . '<section class="card"><h2>פרסום</h2><p class="muted">שונה לאחרונה: ' . date('d.m.Y H:i', filemtime($f)) . '</p>'
-        . '<label class="chk"><input type="checkbox" name="bump" value="1"> נוסף תוכן מהותי (משפט ומעלה או תמונה) – לעדכן את תאריך "עודכן" בעמוד</label>'
-        . '<button class="btn-main" type="submit">עדכון העמוד</button><a class="btn-sec" href="' . h(purl($p)) . '" target="_blank">צפייה בעמוד ↗</a></section>'
-        . '<section class="card"><h2>קידום בגוגל</h2>'
+        . '<label class="chk"><input type="checkbox" name="bump" value="1"> הוספתי תוכן חדש (משפט ומעלה או תמונה) – לעדכן את תאריך "עודכן" בעמוד</label><p class="hint">תיקון קטן (מילה, מחיר, שגיאת כתיב)? לא מסמנים.</p>'
+        . '<button class="btn-main big" type="submit">💾 שמירה ועדכון באתר</button><a class="btn-sec" href="' . h(purl($p)) . '" target="_blank">צפייה בעמוד ↗</a></section>'
+        . '<section class="card"><h2>איך העמוד ייראה בגוגל</h2><p class="hint">כך העמוד מופיע בתוצאות החיפוש. משנים בשדות למטה – והתצוגה מתעדכנת מיד.</p>'
         . '<div class="serp" aria-hidden="true"><div class="serp-url">' . h($url) . '</div><div class="serp-t" data-from="title"></div><div class="serp-d" data-from="desc"></div></div>'
-        . '<label for="ti">כותרת לגוגל</label><input id="ti" name="title" value="' . $v($t[1] ?? '') . '" data-count="60"><div class="cnt" data-for="ti"></div>'
-        . '<label for="de">תיאור לגוגל</label><textarea id="de" name="desc" rows="4" data-count="155">' . $v($d[1] ?? '') . '</textarea><div class="cnt" data-for="de"></div>'
-        . '<label class="chk"><input type="checkbox" name="noindex" value="1"' . ($noi ? ' checked' : '') . '> להסתיר את העמוד מגוגל (לא לאנדקס)</label></section>'
-        . '<section class="card"><h2>כתובת העמוד</h2><p class="mono">' . h($p) . '</p><p class="muted">שינוי כתובת דורש הפניה, ולכן נעשה דרכי.</p></section>'
-        . '</aside></form>'
+        . '<label for="ti">כותרת בגוגל <span class="hint-i">(השורה הכחולה)</span></label><input id="ti" name="title" value="' . $v($t[1] ?? '') . '" data-count="60"><div class="cnt" data-for="ti"></div>'
+        . '<label for="de">תיאור בגוגל <span class="hint-i">(שתי השורות האפורות)</span></label><textarea id="de" name="desc" rows="4" data-count="155">' . $v($d[1] ?? '') . '</textarea><div class="cnt" data-for="de"></div>'
+        . '<label class="chk"><input type="checkbox" name="noindex" value="1"' . ($noi ? ' checked' : '') . '> להסתיר את העמוד מגוגל</label><p class="hint">⚠️ מסמנים רק אם לא רוצים שהעמוד יופיע בגוגל בכלל.</p></section>'
+        . '' . hist_box($p, $hk) . '<section class="card"><h2>כתובת העמוד</h2><p class="mono">' . h($p) . '</p><p class="muted">שינוי כתובת דורש הפניה, ולכן נעשה דרכי.</p></section>'
+        . '</aside></form><form method="post" id="restoreform"><input type="hidden" name="tk" value="' . tk('edit|' . $p) . '"></form>'
         . '<script src="/adm-assets/tinymce/tinymce.min.js?v=8"></script>';
     page('עריכה: ' . html_entity_decode(strip_tags($hh[1] ?? $p), ENT_QUOTES, 'UTF-8'), $html, true);
 }
@@ -229,10 +319,37 @@ if ($sub === 'menu') {
         . '<section class="card mprev"><h2>כך זה ייראה באתר</h2><div id="mpreview"></div></section>');
 }
 
-$rows = '';
-foreach (pages() as $p) {
-    $rows .= '<tr data-q="' . h(mb_strtolower($p['title'] . ' ' . $p['h1'] . ' ' . $p['path'])) . '"><td><a class="pt" href="/admin/edit?p=' . rawurlencode($p['path']) . '">' . h($p['h1'] ?: $p['title']) . '</a>' . ($p['noindex'] ? ' <span class="tag">מוסתר מגוגל</span>' : '') . '<div class="muted small">' . h($p['title']) . '</div></td>'
-        . '<td class="mono small">' . h($p['path']) . '</td><td class="small">' . date('d.m.Y', $p['mtime']) . '</td>'
-        . '<td class="acts"><a href="/admin/edit?p=' . rawurlencode($p['path']) . '">עריכה</a><a href="' . h(purl($p['path'])) . '" target="_blank">צפייה ↗</a></td></tr>';
+$allp = pages();
+if ($sub === 'pages') {
+    $rows = '';
+    uasort($allp, fn($a, $b) => $b['mtime'] <=> $a['mtime']);
+    foreach ($allp as $p) {
+        $rows .= '<div class="prow" data-q="' . h(mb_strtolower($p['title'] . ' ' . $p['h1'] . ' ' . $p['path'])) . '"><div class="pinfo"><a class="pt" href="/admin/edit?p=' . rawurlencode($p['path']) . '">' . h($p['h1'] ?: $p['title']) . '</a>' . ($p['noindex'] ? ' <span class="tag">מוסתר מגוגל</span>' : '')
+            . '<div class="muted small">' . ($p['path'] === '/' ? 'דף הבית' : h($p['path'])) . ' · שונה ' . date('d.m.Y', $p['mtime']) . '</div></div>'
+            . '<div class="pact"><a class="btn-main" href="/admin/edit?p=' . rawurlencode($p['path']) . '">✏️ עריכה</a><a class="btn-sec" href="' . h(purl($p['path'])) . '" target="_blank">👁 צפייה</a></div></div>';
+    }
+    page('עמודי האתר (' . count($allp) . ')', '<p class="hint">בוחרים עמוד ולוחצים "עריכה". העמודים שעודכנו לאחרונה מופיעים ראשונים.</p><div class="tools"><input type="search" id="pq" class="bigsearch" placeholder="🔎 איזה עמוד מחפשים? הקלידו מילה מהשם…" aria-label="חיפוש עמוד"></div><div class="plist">' . $rows . '</div><p class="empty" id="pnone" hidden>לא נמצא עמוד כזה. נסו מילה אחרת.</p>');
 }
-page('עמודי האתר', '<div class="tools"><input type="search" id="pq" placeholder="חיפוש עמוד לפי שם או כתובת…" aria-label="חיפוש עמוד"></div><div class="card nopad"><div class="wrap"><table class="pages"><thead><tr><th>עמוד</th><th>כתובת</th><th>שונה</th><th></th></tr></thead><tbody>' . $rows . '</tbody></table></div></div>');
+
+// ── מסך ראשי ──
+$m = lmeta(); $newl = []; foreach (array_reverse(leads_load()) as $r) { $x = $m[lead_id($r)] ?? []; if (empty($x['done']) && empty($x['trash'])) $newl[] = $r; }
+uasort($allp, fn($a, $b) => $b['mtime'] <=> $a['mtime']);
+$h = (int) date('G'); $hi = $h < 12 ? 'בוקר טוב' : ($h < 17 ? 'צהריים טובים' : ($h < 21 ? 'ערב טוב' : 'לילה טוב'));
+$o = '<p class="lead-in">' . $hi . '! מה תרצו לעשות?</p><div class="tiles">'
+   . '<a class="tile" href="/admin/leads?f=new"><span class="ti">📥</span><b>לידים חדשים</b><span class="tn">' . count($newl) . '</span><small>פניות שמחכות לטיפול</small></a>'
+   . '<a class="tile" href="/admin/pages"><span class="ti">✏️</span><b>עריכת עמוד</b><span class="tn">' . count($allp) . '</span><small>שינוי טקסט, תמונות וכותרות</small></a>'
+   . '<a class="tile" href="/admin/menu"><span class="ti">☰</span><b>התפריט העליון</b><small>הוספה, הסרה וסידור קישורים</small></a>'
+   . '<a class="tile" href="/admin/settings"><span class="ti">⚙️</span><b>הגדרות</b><small>חיבור לווטסאפ</small></a></div>';
+$o .= '<div class="dash"><section class="card"><h2>📥 לידים שמחכים לטיפול</h2>';
+if ($newl) { $o .= '<ul class="dl">'; foreach (array_slice($newl, 0, 5) as $r) $o .= '<li><b>' . h($r[1] ?? '') . '</b> · <a href="tel:' . h(preg_replace('/[^\d+]/', '', $r[2] ?? '')) . '">' . h($r[2] ?? '') . '</a> · ' . h($r[3] ?? '') . '<span class="muted small"> ' . h($r[0] ?? '') . '</span></li>'; $o .= '</ul><a class="btn-sec" href="/admin/leads?f=new">לכל הלידים החדשים ←</a>'; }
+else $o .= '<p class="muted">👏 אין לידים שמחכים. הכל מטופל.</p>';
+$o .= '</section><section class="card"><h2>📄 עמודים שעודכנו לאחרונה</h2><ul class="dl">';
+foreach (array_slice($allp, 0, 5) as $pp) $o .= '<li><a href="/admin/edit?p=' . rawurlencode($pp['path']) . '">' . h($pp['h1'] ?: $pp['title']) . '</a><span class="muted small"> ' . date('d.m.Y', $pp['mtime']) . '</span></li>';
+$o .= '</ul><a class="btn-sec" href="/admin/pages">לכל העמודים ←</a></section></div>';
+$o .= '<details class="card help"><summary>❓ איך עושים את זה? (עזרה מהירה)</summary><ol>'
+    . '<li><b>לשנות טקסט בעמוד:</b> "עריכת עמוד" ← מחפשים את העמוד ← "עריכה" ← משנים ← "שמירה ועדכון באתר".</li>'
+    . '<li><b>להוסיף תמונה:</b> בעורך לוחצים על סמל התמונה, או גוררים תמונה מהמחשב לתוך הטקסט.</li>'
+    . '<li><b>טעיתם?</b> בעמוד העריכה, בצד, יש "גרסאות קודמות" – לוחצים "החזרה לגרסה זו".</li>'
+    . '<li><b>ליד שטיפלתם בו:</b> בעמוד הלידים לוחצים "✔ טופל". ליד מיותר – "🗑 מחיקה" (אפשר לשחזר מסל המחזור עד 30 יום).</li>'
+    . '<li><b>לשנות את התפריט:</b> "התפריט העליון" ← גוררים לסידור, משנים שם או קישור ← "שמירת התפריט".</li></ol></details>';
+page('ממשק הניהול', $o);
