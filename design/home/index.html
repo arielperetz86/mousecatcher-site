@@ -46,7 +46,7 @@
 .chip[aria-pressed=true]{border-color:var(--ink);background:var(--beam2);box-shadow:4px 4px 0 var(--ink)}
 .meter{position:sticky;top:96px;background:var(--ink);color:#fff;border-radius:24px;padding:24px;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--beam)}
 .meter h3{font-size:19px;color:var(--beam)}
-.gauge{position:relative;height:18px;border-radius:999px;background:linear-gradient(90deg,#2fbf71,#ffd24a 50%,#e8572a);margin:18px 0 8px}
+.gauge{position:relative;height:18px;border-radius:999px;background:linear-gradient(to left,#2fbf71,#ffd24a 50%,#e8572a);margin:18px 0 8px}
 .gauge b{position:absolute;top:-7px;width:32px;height:32px;border-radius:50%;background:#fff;border:4px solid var(--ink);inset-inline-start:calc(var(--v,0) * 1% - 16px);transition:inset-inline-start .35s}
 .gl{display:flex;justify-content:space-between;font-size:13px;color:#a9c0cc}
 .verdict{font:800 24px Rubik;margin:16px 0 6px}
@@ -136,6 +136,11 @@
 .quick form{grid-template-columns:1fr 1fr}.quick .fh{grid-column:1/-1}.quick .btn{grid-column:1/-1}}
 @media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.svc,.steps,.vs{grid-template-columns:minmax(0,1fr)}.vs>div+div{border-inline-start:0;border-top:3px dashed var(--line)}
 .quick form{grid-template-columns:minmax(0,1fr)}.spots{grid-template-columns:minmax(0,1fr)}.photos img:nth-child(2){margin-top:20px}.wa-box{flex-direction:column;align-items:stretch}}
+/* כרטיס גללים */
+.dropcard{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px;align-items:center;background:#fff;border:3px solid var(--ink);border-radius:24px;padding:22px 26px;box-shadow:8px 8px 0 var(--beam)}
+.dc-ico{width:68px;height:68px;display:grid;place-items:center;border-radius:50%;background:var(--beam);border:3px solid var(--ink);font-size:30px}
+.dropcard h2{margin:0 0 6px}.dropcard p{margin:0}
+@media(max-width:760px){.dropcard{grid-template-columns:auto minmax(0,1fr)}.dc-go{grid-column:1/-1;justify-self:stretch;text-align:center}}
 /* מעבדת הגללים */
 .lab{background:var(--paper);border-top:3px dashed var(--line)}
 .lab-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
@@ -215,25 +220,8 @@
 </div></section>
 
 <section class="band lab" id="lab"><div class="wrap">
-<div class="lab-head"><div><p class="kicker">מעבדת הגללים</p><h2>מצאתם גללים? השוו אותם לסרגל</h2>
-<p class="intro">הגללים מסגירים מי ביקר אצלכם. השוו את מה שמצאתם לתמונות אמיתיות מהעבודות שלי, והסרגל יראה לכם את הגודל.</p></div>
-<a class="lab-more" href="#">המדריך המלא לזיהוי גללים ←</a></div>
-<div class="lab-box">
-<div class="ruler-wrap">
-<figure class="dphoto" data-k="mouse"><svg viewBox="0 0 280 280" width="280" height="280" role="img" aria-label="איור – גללי עכבר בגודל אמיתי, 3 עד 6 מילימטר"><rect width="280" height="280" fill="#f6edda"/><ellipse cx="90" cy="110" rx="9" ry="4" transform="rotate(20 90 110)" fill="#2b2118"/><ellipse cx="120" cy="140" rx="9" ry="4" transform="rotate(-30 120 140)" fill="#2b2118"/><ellipse cx="150" cy="105" rx="9" ry="4" transform="rotate(10 150 105)" fill="#2b2118"/><ellipse cx="175" cy="150" rx="9" ry="4" transform="rotate(40 175 150)" fill="#2b2118"/><ellipse cx="105" cy="175" rx="9" ry="4" transform="rotate(-15 105 175)" fill="#2b2118"/><ellipse cx="140" cy="190" rx="9" ry="4" transform="rotate(25 140 190)" fill="#2b2118"/><ellipse cx="190" cy="120" rx="9" ry="4" transform="rotate(-40 190 120)" fill="#2b2118"/><ellipse cx="70" cy="150" rx="9" ry="4" transform="rotate(60 70 150)" fill="#2b2118"/><ellipse cx="160" cy="215" rx="9" ry="4" transform="rotate(5 160 215)" fill="#2b2118"/><ellipse cx="205" cy="180" rx="9" ry="4" transform="rotate(-20 205 180)" fill="#2b2118"/><path d="M40 245h200" stroke="#1d1d1b" stroke-width="3"/><path d="M40 238v14" stroke="#1d1d1b" stroke-width="2"/><path d="M60 238v14" stroke="#1d1d1b" stroke-width="2"/><path d="M80 238v14" stroke="#1d1d1b" stroke-width="2"/><path d="M100 238v14" stroke="#1d1d1b" stroke-width="2"/><path d="M120 238v14" stroke="#1d1d1b" stroke-width="2"/><path d="M140 238v14" stroke="#1d1d1b" stroke-width="2"/><path d="M160 238v14" stroke="#1d1d1b" stroke-width="2"/><path d="M180 238v14" stroke="#1d1d1b" stroke-width="2"/><path d="M200 238v14" stroke="#1d1d1b" stroke-width="2"/><path d="M220 238v14" stroke="#1d1d1b" stroke-width="2"/><path d="M240 238v14" stroke="#1d1d1b" stroke-width="2"/><text x="140" y="232" text-anchor="middle" font-size="16" font-family="Assistant" fill="#1d1d1b">3–6 מ״מ</text></svg></figure><figure class="dphoto" data-k="rat" hidden><svg viewBox="0 0 280 280" width="280" height="280" role="img" aria-label="איור – גללי חולדה בגודל אמיתי, 12 עד 18 מילימטר"><rect width="280" height="280" fill="#f6edda"/><ellipse cx="95" cy="110" rx="30" ry="11" transform="rotate(25 95 110)" fill="#2b2118"/><ellipse cx="175" cy="95" rx="30" ry="11" transform="rotate(-20 175 95)" fill="#2b2118"/><ellipse cx="140" cy="160" rx="30" ry="11" transform="rotate(10 140 160)" fill="#2b2118"/><ellipse cx="85" cy="195" rx="30" ry="11" transform="rotate(-35 85 195)" fill="#2b2118"/><ellipse cx="200" cy="185" rx="30" ry="11" transform="rotate(30 200 185)" fill="#2b2118"/><path d="M40 245h200" stroke="#1d1d1b" stroke-width="3"/><path d="M40 238v14" stroke="#1d1d1b" stroke-width="2"/><path d="M60 238v14" stroke="#1d1d1b" stroke-width="2"/><path d="M80 238v14" stroke="#1d1d1b" stroke-width="2"/><path d="M100 238v14" stroke="#1d1d1b" stroke-width="2"/><path d="M120 238v14" stroke="#1d1d1b" stroke-width="2"/><path d="M140 238v14" stroke="#1d1d1b" stroke-width="2"/><path d="M160 238v14" stroke="#1d1d1b" stroke-width="2"/><path d="M180 238v14" stroke="#1d1d1b" stroke-width="2"/><path d="M200 238v14" stroke="#1d1d1b" stroke-width="2"/><path d="M220 238v14" stroke="#1d1d1b" stroke-width="2"/><path d="M240 238v14" stroke="#1d1d1b" stroke-width="2"/><text x="140" y="232" text-anchor="middle" font-size="16" font-family="Assistant" fill="#1d1d1b">12–18 מ״מ</text></svg></figure>
-<svg class="ruler" viewBox="0 120 620 90" role="img" aria-label="סרגל השוואת גדלים של גללים">
-<rect x="10" y="150" width="600" height="56" rx="8" fill="#ffd24a" stroke="#0f1c26" stroke-width="3"/>
-<rect id="rng" x="0" y="146" width="0" height="64" rx="6" fill="#c4401c" opacity=".35"/><g id="ticks"></g>
-</svg>
-<div class="dtabs"><button type="button" data-k="mouse" aria-pressed="true">גללים של עכבר</button><button type="button" data-k="rat">גללים של חולדה</button></div>
-</div>
-<div class="dcard" aria-live="polite"><div data-k="mouse"><span class="dsize">3–6 מ״מ</span><h3>גללים של עכבר</h3><p>בגודל של גרגר אורז, דקים עם קצוות משוננים. מופיעים בפיזור לאורך הקירות, במגירות ומאחורי המקרר. עכבר אחד משאיר עשרות כאלה ביום.</p><p class="dverdict">זה עכבר. כדאי ללכוד אותו לפני שהוא מתרבה.</p></div><div data-k="rat" hidden><span class="dsize">12–18 מ״מ</span><h3>גללים של חולדה</h3><p>גדולים ועבים, בגודל של גרעין תמר, עם קצה מחודד. מופיעים בערימות קטנות ליד מקום המסתור – במחסן, בחצר, בכיור או ליד הצנרת.</p><p class="dverdict">זו חולדה. אל תתקרבו – עדיף ללכוד היום.</p></div><p class="dother">קצה לבן בסוף הגלל? זו שממית. נקודות קטנטנות כמו פלפל גרוס? אלה ג׳וקים. בשני המקרים אין צורך בלוכד.</p></div>
-</div>
-<div class="fresh"><p class="fq">ואיך הם נראים?</p>
-<div class="fopts"><button type="button" data-f="new"><b>שחורים, מבריקים ורכים</b><span>טריים – מהיומיים האחרונים</span></button><button type="button" data-f="old"><b>אפורים, יבשים ומתפוררים</b><span>ישנים – בני כמה ימים ומעלה</span></button></div>
-<div id="fr"><p class="fres" data-f="">בחרו כדי לדעת אם העכבר עדיין בבית.</p><p class="fres hot" data-f="new" hidden>גללים טריים אומרים שהמכרסם פעיל בבית עכשיו. זה הזמן להזמין לוכד.</p><p class="fres" data-f="old" hidden>ייתכן שהוא כבר עזב – אבל אם תמצאו גללים חדשים בימים הקרובים, הוא עדיין כאן. נקו עם כפפות בלבד ובלי שואב אבק.</p></div>
-<div class="lab-cta"><a class="btn w" href="https://wa.me/972559378507?text=%D7%94%D7%99%D7%99%2C%20%D7%9E%D7%A6%D7%90%D7%AA%D7%99%20%D7%92%D7%9C%D7%9C%D7%99%D7%9D%2C%20%D7%9E%D7%A6%D7%A8%D7%A3%20%D7%AA%D7%9E%D7%95%D7%A0%D7%94">📷 צלמו ליד מטבע ושלחו לזיהוי</a><span>לא בטוחים? זה בדיוק בשביל זה. התשובה בוואטסאפ, בלי עלות.</span></div>
-</div></div></section>
+<div class="dropcard"><div class="dc-ico" aria-hidden="true">🔍</div><div class="dc-txt"><h2>מצאתם גללים בבית?</h2><p>לפי הגודל, הצורה והצבע אפשר לדעת אם ביקר אצלכם עכבר או חולדה, ואם הוא עדיין בבית. הכנתי עמוד שלם עם סרגל השוואה ותמונות אמיתיות מהעבודות שלי.</p></div><a class="btn y dc-go" href="#">המדריך המלא לזיהוי גללים ←</a></div>
+</div></section>
 <div class="wrap"><aside class="promo2" aria-label="הזמנת לוכד"><p class="p2h">רוצים להיפטר ממכרסמים ממש עכשיו?</p><ul><li>לוכד מנוסה כבר בדרך אליכם!</li><li>לכידה בידיים ובאמצעות מלכודות</li><li>זמינות מידית 24/6 בפריסה ארצית</li><li>מחיר הוגן</li></ul><p class="p2c">להזמנת לוכד עכברים בכל שעה חייגו:</p><div class="p2b"><a class="p2t" href="tel:0559706833">☎ 055-970-6833</a><a class="p2w" href="https://wa.me/972559378507">וואטסאפ</a></div></aside>
 </div>
 <section class="band" style="padding-top:0"><div class="wrap">
@@ -282,7 +270,7 @@
 <section class="band" style="background:#fff;border-top:3px dashed var(--line);border-bottom:3px dashed var(--line)"><div class="wrap team">
 <div class="photos"><img src="img/catch1.jpg" alt="לוכד מחזיק חולדה שנלכדה בחיפה" loading="lazy"><img src="img/catch2.jpg" alt="לוכד חולדות בעבודת לילה" loading="lazy"></div>
 <div><p class="kicker">הצוות</p><h2>לוכדי עכברים מומלצים עם ניסיון של למעלה מ-10 שנים</h2>
-<p>כשמזמינים לוכד, חשוב לדעת שמגיע אדם עם ניסיון ולא חובבן. אני והלוכדים שלי, עוז ויהודה, עובדים בתחום למעלה מ-10 שנים, ומשפרים כל הזמן את שיטות העבודה כדי שתקבלו שירות מהיר ומקצועי במחיר הוגן.</p>
+<p>כשמזמינים לוכד, חשוב לדעת שמגיע אדם עם ניסיון ולא חובבן. אני והלוכד שלי, יהודה, עובדים בתחום למעלה מ-10 שנים, ומשפרים כל הזמן את שיטות העבודה כדי שתקבלו שירות מהיר ומקצועי במחיר הוגן.</p>
 <ul><li><i>🧤</i>לכידה בידיים עם כפפות עבות, או בלוכדן כשהעכבר במקום צר</li><li><i>🌿</i>שחרור בטבע, הרחק ממגורי אדם</li></ul></div>
 </div></section>
 
@@ -342,18 +330,7 @@ const pick=t=>{for(const x of tabs){const on=x===t;x.setAttribute('aria-selected
 tabs.forEach((t,i)=>{t.onclick=()=>pick(t);t.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const n=tabs[(i+(e.key==='ArrowDown'?1:-1)+tabs.length)%tabs.length];n.focus();pick(n)}}});
 
 }
-{
 
-const RG={mouse:[3,6],rat:[12,18]};
-const sv=document.querySelector('.ruler'),tk=document.getElementById('ticks');let h='';
-for(let m=0;m<=20;m++){const x=25+m*28.5;h+=`<line class="tk" x1="${x}" y1="150" x2="${x}" y2="${m%5?166:178}"/>`;if(m%5==0)h+=`<text class="tn" x="${x}" y="198">${m/10}</text>`}
-h+='<text class="tn" x="604" y="140" style="font-size:13px;text-anchor:end">ס״מ</text>';tk.innerHTML=h;
-const tbs=[...document.querySelectorAll('.dtabs button')];
-const pick=k=>{document.querySelectorAll('.dphoto[data-k],.dcard [data-k]').forEach(x=>x.hidden=x.dataset.k!==k);const [a,b]=RG[k],rg=document.getElementById('rng');rg.setAttribute('x',25+a*28.5);rg.setAttribute('width',(b-a)*28.5);tbs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k))};
-tbs.forEach(b=>b.onclick=()=>pick(b.dataset.k));pick('mouse');
-const fr=document.getElementById('fr'),fb=[...document.querySelectorAll('.fopts button')];
-fb.forEach(b=>b.onclick=()=>{fb.forEach(x=>x.setAttribute('aria-pressed',x===b));fr.querySelectorAll('[data-f]').forEach(p=>p.hidden=p.dataset.f!==b.dataset.f);});
-}
 </script>
 </body>
 </html>

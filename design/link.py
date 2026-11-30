@@ -146,7 +146,7 @@ def perf(d, s):
     for x in lds: s = s.replace(x, '', 1)
     s = s.replace('</body>', ''.join(lds) + '\n</body>', 1)
     s = re.sub(r'<script src="([^"]*common\.js)"></script>', r'<script src="\1" defer></script>', s)
-    s = s.replace('<title>לוכד עכברים מחיר החל מ-350 ₪ [פריסה ארצית - עד 30 דקות הגעה] | הלוכד</title>', '<title>לוכד עכברים החל מ-350 ₪ – פריסה ארצית, מגיע בדרך כלל עד 30 דקות | הלוכד</title>')
+    s = s.replace('<title>לוכד עכברים מחיר החל מ-350 ₪ [פריסה ארצית - עד 30 דקות הגעה] | הלוכד</title>', '<title>לוכד עכברים החל מ-350 ₪ – פריסה ארצית, הגעה עד 30 דקות | הלוכד</title>')
     if 'name="description"' not in s: s = s.replace('</title>', f'</title>\n<meta name="description" content="{HOMEDESC}">', 1)
     return s
 SERVICE = {'p-' + t['dir'] for t in T if t.get('crumb', 'שירותים') == 'שירותים'} | {'p-rats', 'p-mice'}

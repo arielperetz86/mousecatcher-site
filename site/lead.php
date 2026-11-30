@@ -25,7 +25,24 @@ $body = implode("\n", $lines) . "\n";
 $headers = "From: =?UTF-8?B?" . base64_encode('הלוכד') . "?= <office@mousecatcher.co.il>\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit";
 $ok = @mail($to, $subject, $body, $headers, '-f office@mousecatcher.co.il');
 $df = __DIR__ . '/data'; if (!is_dir($df)) @mkdir($df, 0750, true);
+// שליחה לקבוצת הווטסאפ "מיילים הדברה" דרך מערכת העבודות (כמו בשאר האתרים). הכתובת נשמרת בממשק הניהול > הגדרות
+$wf = $df . '/weblead.php'; $wa = 0;
+if (is_file($wf) && function_exists('curl_init')) {
+    $wu = (string) include $wf;
+    if (strpos($wu, 'https://') === 0) {
+        $wu .= (strpos($wu, '?') !== false ? '&' : '?') . 'site=' . rawurlencode('הלוכד');
+        $fl = ['שם' => $name, 'טלפון' => $phone];
+        if ($city !== '') $fl['עיר'] = $city;
+        if ($what !== '') $fl['מה מצאו'] = $what;
+        $wb = ['fields' => array_map(function ($x) { return ['value' => (string) $x]; }, $fl), 'meta' => ['page_url' => ['value' => $page]]];
+        $ch = curl_init($wu);
+        curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 6, CURLOPT_HTTPHEADER => ['Content-Type: application/json'], CURLOPT_POSTFIELDS => json_encode($wb, JSON_UNESCAPED_UNICODE)]);
+        curl_exec($ch); $code = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE); curl_close($ch);
+        $wa = ($code >= 200 && $code < 300) ? 1 : -$code;
+        @file_put_contents($df . '/weblead-last.txt', date('d.m.Y H:i') . ' — ' . ($wa === 1 ? 'הצליחה' : 'נכשלה (' . $code . ')'));
+    }
+}
 $cf = $df . '/leads.csv.php'; $new = !is_file($cf);
 if ($fh = @fopen($cf, 'a')) { if ($new) fwrite($fh, "<?php exit; ?>\n"); fputcsv($fh, [date('d.m.Y H:i'), $name, $phone, $city, $what, $page, $ok ? '1' : '0']); fclose($fh); }
 @file_put_contents(dirname(__DIR__, 2) . '/mc-leads.log', date('c') . "\t" . ($ok ? 'sent' : 'FAIL') . "\t" . str_replace("\n", ' | ', $body), FILE_APPEND | LOCK_EX);
-echo json_encode(['ok' => (bool)$ok]);
+echo json_encode(['ok' => (bool)$ok || $wa === 1]);
