@@ -97,3 +97,4 @@ tr:hover td{background:#fffbea}
 .btn-main.big{font-size:18px;padding:14px}
 @media(max-width:800px){.dash{grid-template-columns:1fr}.lead{grid-template-columns:auto minmax(0,1fr)}.lact{grid-column:1/-1;justify-content:flex-start}.prow{flex-wrap:wrap}
  #editform .ed-side section:first-child{position:sticky;bottom:0;z-index:30}}
+[hidden]{display:none!important}
