@@ -286,8 +286,8 @@ function nav_build($items, $cur) {
         } else $line .= $a($it);
     }
     if ($line !== '') $out[] = $line;
-    /* תפריט נופל רחב: כשיש יותר מ-8 קישורים הם מוצגים בעמודות; בנייד נפתח בלחיצה על החץ. העיצוב נכתב בתוך התפריט כדי שיתעדכן בכל העמודים יחד איתו */
-    $css = '<style>nav.menu{position:relative}.dd:has(li:nth-child(9)){position:static}.dd:has(li:nth-child(9)) ul{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 8px;inset-inline-start:auto;inset-inline-end:0;width:min(760px,94vw)}.dd:has(li:nth-child(30)) ul{grid-template-columns:repeat(4,minmax(0,1fr))}.dd:has(li:nth-child(9)) ul a{padding:7px 10px;font-size:15px}@media(max-width:1439px){nav.menu.open .dd:has(li:nth-child(9)) ul{display:none!important;width:auto}nav.menu.open .dd.open:has(li:nth-child(9)) ul{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}}</style>';
+    /* רווח קבוע בין התפריט לכפתור הטלפון במחשב. תפריט נופל רחב: כשיש יותר מ-8 קישורים הם מוצגים בעמודות; בנייד נפתח בלחיצה על החץ. העיצוב נכתב בתוך התפריט כדי שיתעדכן בכל העמודים יחד איתו */
+    $css = '<style>@media(min-width:1440px){nav.menu{flex-shrink:0;max-width:none;margin-inline-end:22px}}nav.menu{position:relative}.dd:has(li:nth-child(9)){position:static}.dd:has(li:nth-child(9)) ul{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 8px;inset-inline-start:auto;inset-inline-end:0;width:min(760px,94vw)}.dd:has(li:nth-child(30)) ul{grid-template-columns:repeat(4,minmax(0,1fr))}.dd:has(li:nth-child(9)) ul a{padding:7px 10px;font-size:15px}@media(max-width:1439px){nav.menu.open .dd:has(li:nth-child(9)) ul{display:none!important;width:auto}nav.menu.open .dd.open:has(li:nth-child(9)) ul{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}}</style>';
     return '<nav class="menu" id="menu" aria-label="תפריט ראשי">' . "\n" . $css . "\n" . implode("\n", $out) . '</nav>';
 }
 if ($sub === 'menu') {
