@@ -32,3 +32,10 @@ c.querySelector('.next').addEventListener('click',()=>t.scrollBy({left:-step(),b
 c.querySelector('.prev').addEventListener('click',()=>t.scrollBy({left:step(),behavior:'smooth'}))}
 for(const b of document.querySelectorAll('[data-lic]'))b.addEventListener('click',e=>{e.preventDefault();let d=document.getElementById('licd');if(!d){document.body.insertAdjacentHTML('beforeend','<dialog class="licd" id="licd" aria-label="רישיון מדביר"><img src="/img/license-yehuda.jpg" alt="רישיון מדביר במבנים ובשטח פתוח של יהודה פוזאילוב, מספר 3639" width="900" height="573"><button type="button">סגירה</button></dialog>');d=document.getElementById('licd');d.querySelector('button').onclick=()=>d.close();d.onclick=ev=>{if(ev.target===d)d.close()}}d.showModal()});
 }
+
+/* תפריט נופל רחב (בעמודה של אזורי שירות ומדריכים): כשיש יותר מ-8 קישורים הם מוצגים בעמודות. בנייד הרשימה נפתחת בלחיצה על החץ */
+{
+const s=document.createElement('style');
+s.textContent='nav.menu{position:relative}.dd:has(li:nth-child(9)){position:static}.dd:has(li:nth-child(9)) ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 6px;inset-inline-start:auto;inset-inline-end:0;margin-top:0;width:min(720px,94vw);max-height:70vh;overflow-y:auto}.dd:has(li:nth-child(9)):hover ul,.dd:has(li:nth-child(9)):focus-within ul,.dd.open:has(li:nth-child(9)) ul{display:grid}.dd:has(li:nth-child(9)) ul a{padding:7px 10px;font-size:15px}@media(max-width:1180px){nav.menu.open .dd:has(li:nth-child(9)) ul,nav.menu.open .dd:has(li:nth-child(9)):hover ul,nav.menu.open .dd:has(li:nth-child(9)):focus-within ul{display:none;grid-template-columns:repeat(2,minmax(0,1fr));width:auto;max-height:none;overflow:visible}nav.menu.open .dd.open:has(li:nth-child(9)) ul{display:grid}}';
+document.head.appendChild(s);
+}
