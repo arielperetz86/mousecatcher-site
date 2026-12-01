@@ -30,7 +30,10 @@ header('X-Content-Type-Options: nosniff');
 if (is_file($f)) {
     header('Cache-Control: public, max-age=600');
     header('Last-Modified: ' . gmdate('D, d M Y H:i:s', filemtime($f)) . ' GMT');
-    readfile($f);
+    $h = file_get_contents($f);
+    if (strpos($h, '<section class="field"') !== false) { require_once __DIR__ . '/_app/citystats.php'; $h = mc_field_live($h); }
+    echo $h;
+    if (function_exists('mc_stats_due') && mc_stats_due()) { if (function_exists('fastcgi_finish_request')) fastcgi_finish_request(); mc_stats_refresh(); }
 } else {
     http_response_code(404);
     header('Cache-Control: no-store');
