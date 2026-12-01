@@ -286,7 +286,9 @@ function nav_build($items, $cur) {
         } else $line .= $a($it);
     }
     if ($line !== '') $out[] = $line;
-    return '<nav class="menu" id="menu" aria-label="תפריט ראשי">' . "\n" . implode("\n", $out) . '</nav>';
+    /* תפריט נופל רחב: כשיש יותר מ-8 קישורים הם מוצגים בעמודות; בנייד נפתח בלחיצה על החץ. העיצוב נכתב בתוך התפריט כדי שיתעדכן בכל העמודים יחד איתו */
+    $css = '<style>nav.menu{position:relative}.dd:has(li:nth-child(9)){position:static}.dd:has(li:nth-child(9)) ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 6px;inset-inline-start:auto;inset-inline-end:0;margin-top:0;width:min(720px,94vw);max-height:70vh;overflow-y:auto}.dd:has(li:nth-child(9)):hover ul,.dd:has(li:nth-child(9)):focus-within ul,.dd.open:has(li:nth-child(9)) ul{display:grid}.dd:has(li:nth-child(9)) ul a{padding:7px 10px;font-size:15px}@media(max-width:1180px){nav.menu.open .dd:has(li:nth-child(9)) ul,nav.menu.open .dd:has(li:nth-child(9)):hover ul,nav.menu.open .dd:has(li:nth-child(9)):focus-within ul{display:none;grid-template-columns:repeat(2,minmax(0,1fr));width:auto;max-height:none;overflow:visible}nav.menu.open .dd.open:has(li:nth-child(9)) ul{display:grid}}</style>';
+    return '<nav class="menu" id="menu" aria-label="תפריט ראשי">' . "\n" . $css . "\n" . implode("\n", $out) . '</nav>';
 }
 if ($sub === 'menu') {
     $home = ROOT . '/p/index.html'; $msg = '';
