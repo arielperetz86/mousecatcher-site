@@ -27,6 +27,20 @@ if (!$cli) {
     $z->close(); $out('גיבוי: ' . $zf . ' (' . round(filesize($zf) / 1024) . ' KB)');
 }
 
+// בשרת: הורדת הקבצים החדשים מ-GitHub בגרסה נעולה, ובדיקה לפני כתיבה
+if (!$cli) {
+    $src = 'https://raw.githubusercontent.com/arielperetz86/mousecatcher-site/COMMIT_PLACEHOLDER/';
+    $want = ['deploy_tools/index.php' => 'index.php', 'deploy_tools/app/imgmap.php' => '_app/imgmap.php', 'site/style.css' => 'style.css'];
+    $got = [];
+    foreach ($want as $from => $to) {
+        $t = @file_get_contents($src . $from);
+        if ($t === false || strlen($t) < 500 || ($to !== 'style.css' && strpos($t, '<?php') !== 0)) { $out("עצירה: הורדה נכשלה $from"); exit(1); }
+        $got[$to] = $t;
+    }
+    foreach ($got as $to => $t) { file_put_contents("$ROOT/$to", $t); $out("עודכן $to (" . strlen($t) . ' bytes)'); }
+    if (function_exists('opcache_reset')) opcache_reset();
+}
+
 // העברת התיקיות (שומר תאריכים)
 foreach ($names as $n) { if (!rename("$doc/$n", "$PAGES/$n")) { $out("עצירה: העברה נכשלה $n"); exit(1); } }
 $left = array_diff(scandir($doc), ['.', '..']);
@@ -40,7 +54,7 @@ $files = 0; $hits = 0;
 $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($ROOT, FilesystemIterator::SKIP_DOTS));
 foreach ($it as $f) {
     $p = $f->getPathname();
-    if (preg_match($skip, substr($p, strlen($ROOT))) || !preg_match('~\.(html|js|css|xml|json)$~', $p)) continue;
+    if (preg_match($skip, substr($p, strlen($ROOT))) || !preg_match('~\.(html|js|css|xml|json|txt)$~', $p)) continue;
     $s = file_get_contents($p); $s2 = preg_replace($re, '/', $s, -1, $k);
     if ($k) { $mt = filemtime($p); file_put_contents($p, $s2); touch($p, $mt); $files++; $hits += $k; }
 }
