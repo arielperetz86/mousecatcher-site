@@ -29,7 +29,7 @@ if (preg_match('~^/(vault|sysvault|viewimg)/~i', $path)) {
 }
 // כתובת עם /doc/, קו תחתון או רווח ← הכתובת הנקייה (רק מקפים, בלי doc), כמו בשאר האתרים
 $clean = str_replace(['_', ' '], '-', preg_replace('~^/doc(?=/|$)~iu', '', rtrim($path, '/')));
-if ($clean === '') $clean = '/';
+if ($clean === '') $clean = '/'; if (rtrim($path, '/') === '') $clean = '';
 if ($clean !== rtrim($path, '/') && ($clean === '/' || is_file(__DIR__ . '/p' . $clean . '/index.html'))) go($clean, $qs);
 if (strpos($path, '..') !== false || strpos($path, "\0") !== false) { $path = '/__none'; }
 if (preg_match('~^(.*)/index\.(html?|php)$~u', $path, $m)) go($m[1] === '' ? '/' : $m[1], $qs);
