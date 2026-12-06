@@ -1,10 +1,11 @@
 <?php
 // הלוכד – המרה חד-פעמית: מוציא את כל העמודים מ-/doc/ לשורש ומעדכן כל קישור באתר.
 // שומר את תאריכי השינוי של הקבצים (לא משנה את "עודכן לאחרונה"), ויוצר גיבוי ZIP לפני כל שינוי.
-// הרצה בשרת: https://www.mousecatcher.co.il/nodoc-migrate.php?k=<מפתח>  — ולמחוק את הקובץ מיד אחרי.
+// הרצה בשרת: קובץ טוען קצר שמגדיר MC_ROOT ו-MC_SRC ומריץ את הסקריפט הזה מ-GitHub — ולמחוק אותו מיד אחרי.
 // הרצה מקומית: php nodoc-migrate.php <תיקיית-שורש> <תיקיית-עמודים>
 $cli = PHP_SAPI === 'cli';
-if ($cli) { $ROOT = rtrim($argv[1], '/'); $PAGES = rtrim($argv[2], '/'); }
+if (defined('MC_ROOT')) { $cli = false; header('Content-Type: text/plain; charset=utf-8'); $ROOT = MC_ROOT; $PAGES = MC_ROOT . '/p'; }
+elseif ($cli) { $ROOT = rtrim($argv[1], '/'); $PAGES = rtrim($argv[2], '/'); }
 else {
     if (!hash_equals('KEY_PLACEHOLDER', (string) ($_GET['k'] ?? ''))) { http_response_code(404); exit; }
     header('Content-Type: text/plain; charset=utf-8');
@@ -29,7 +30,7 @@ if (!$cli) {
 
 // בשרת: הורדת הקבצים החדשים מ-GitHub בגרסה נעולה, ובדיקה לפני כתיבה
 if (!$cli) {
-    $src = 'https://raw.githubusercontent.com/arielperetz86/mousecatcher-site/COMMIT_PLACEHOLDER/';
+    $src = defined('MC_SRC') ? MC_SRC : 'https://raw.githubusercontent.com/arielperetz86/mousecatcher-site/COMMIT_PLACEHOLDER/';
     $want = ['deploy_tools/index.php' => 'index.php', 'deploy_tools/app/imgmap.php' => '_app/imgmap.php', 'site/style.css' => 'style.css'];
     $got = [];
     foreach ($want as $from => $to) {
