@@ -49,7 +49,7 @@ B += f'<h2 id="s7">{H[7]}</h2>\n' + P(s8[0]) + '<ul class="elist">' + ''.join(f'
 s9 = S[H[8]]
 c9 = s9[1:]
 for i in range(len(c9)):
-    if 'שסתום' in c9[i] and i + 1 < len(c9) and c9[i + 1] == '600 ₪': c9[i + 1] = '1,200–1,500 ₪ + מע״מ'
+    if 'שסתום' in c9[i] and i + 1 < len(c9) and c9[i + 1] == '600 ₪': c9[i + 1] = '1,200–1,500 ₪'
 B += f'<h2 id="s8">{H[8]}</h2>\n' + P(s9[0])
 B += '<table class="cmp cases"><thead><tr>' + ''.join(f'<th>{c}</th>' for c in c9[:3]) + '</tr></thead><tbody>' + ''.join('<tr>' + ''.join(f'<td>{L(c, "התקנת שסתום אל חוזר") if "שסתום" in c else c}</td>' for c in c9[i:i + 3]) + '</tr>' for i in range(3, len(c9), 3)) + '</tbody></table>\n'
 B += form('צריכים לוכד בתל אביב?', 'משאירים פרטים, ואני חוזר אליכם תוך דקות', 'הזמנת לוכד עכברים בתל אביב')

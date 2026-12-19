@@ -123,7 +123,7 @@ def enrich(d, s, u):
             city = pages[d][1].replace('לוכד עכברים ב', '') if d.startswith('c-') else None
             g.append({'@type': 'Service', 'name': pages[d][1], 'serviceType': 'לכידה והדברה של מכרסמים', 'provider': {'@id': SITE + '/#org'},
                       'areaServed': {'@type': 'City', 'name': city} if city else {'@type': 'Country', 'name': 'ישראל'},
-                      'offers': {'@type': 'Offer', 'priceCurrency': 'ILS', 'priceSpecification': {'@type': 'PriceSpecification', 'minPrice': 400, 'priceCurrency': 'ILS'}}})
+                      'offers': {'@type': 'Offer', 'priceCurrency': 'ILS', 'priceSpecification': {'@type': 'PriceSpecification', 'minPrice': 350, 'priceCurrency': 'ILS'}}})
         if '@graph' in j: j['@graph'] = g
         return '<script type="application/ld+json">' + json.dumps(j, ensure_ascii=False) + '</script>'
     return re.sub(r'<script type="application/ld\+json">(.*?)</script>', f, s, flags=re.S)

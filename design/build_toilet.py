@@ -52,7 +52,7 @@ CASES = '''<div class="cases">
 <article><span class="pin">פתח תקווה, קריית מטלון</span><span class="tg">פינוי פגר</span><p>פינוי פגר של חולדה מהאסלה בשעות הערב</p><span class="pr">400 ₪</span></article>
 <article><span class="pin">חיפה, שכונת הדר</span><span class="tg">בית</span><p>לכידה + הדברה עם רעלים בביוב</p><span class="pr">500 ₪</span></article>
 <article><span class="pin">ירושלים, שכונת גילה</span><span class="tg">חולדה שברחה לדירה</span><p>איתור החולדה ולכידה + הדברה בביוב לחולדות</p><span class="pr">550 ₪</span></article>
-<article><span class="pin">נתניה, קריית השרון</span><span class="tg">מכרסם שעלה מהאסלה</span><p>לכידה + התקנת שסתום אל חוזר</p><span class="pr">1,200–1,500 ₪ <small>+ מע״מ</small></span></article>
+<article><span class="pin">נתניה, קריית השרון</span><span class="tg">מכרסם שעלה מהאסלה</span><p>לכידה + התקנת שסתום אל חוזר</p><span class="pr">1,200–1,500 ₪</span></article>
 </div>'''
 NO = '<div class="no"><i>🚫</i><div><b>לא שופכים אקונומיקה על חולדה באסלה</b><br>החולדה עלולה למות ולהיתקע בצנרת – וזה נגמר בסתימה ובהצפה.</div></div>'
 ids = {'לכידת חולדה באסלה - תשאירו את המשימה למקצוענים': 's0', 'האם חולדה יכולה לצאת מהאסלה שבבית?': 's1', 'איך חולדה מגיעה מהביוב לאסלה ולמה משם?': 's2',
