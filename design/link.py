@@ -124,6 +124,10 @@ def enrich(d, s, u):
             g.append({'@type': 'Service', 'name': pages[d][1], 'serviceType': 'לכידה והדברה של מכרסמים', 'provider': {'@id': SITE + '/#org'},
                       'areaServed': {'@type': 'City', 'name': city} if city else {'@type': 'Country', 'name': 'ישראל'},
                       'offers': {'@type': 'Offer', 'priceCurrency': 'ILS', 'priceSpecification': {'@type': 'PriceSpecification', 'minPrice': 350, 'priceCurrency': 'ILS'}}})
+        if d == 'p-valve' and 'Service' not in types:  # שסתום אל חוזר: 850–1,500 ₪ (שסתום לבד / לכידה + שסתום)
+            g.append({'@type': 'Service', 'name': 'התקנת שסתום אל חוזר לביוב', 'serviceType': 'התקנת שסתום אל חוזר נגד חולדות', 'provider': {'@id': SITE + '/#org'},
+                      'areaServed': {'@type': 'Country', 'name': 'ישראל'},
+                      'offers': {'@type': 'Offer', 'priceCurrency': 'ILS', 'priceSpecification': {'@type': 'PriceSpecification', 'minPrice': 850, 'maxPrice': 1500, 'priceCurrency': 'ILS'}}})
         if '@graph' in j: j['@graph'] = g
         return '<script type="application/ld+json">' + json.dumps(j, ensure_ascii=False) + '</script>'
     return re.sub(r'<script type="application/ld\+json">(.*?)</script>', f, s, flags=re.S)
