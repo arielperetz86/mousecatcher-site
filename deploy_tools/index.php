@@ -11,6 +11,10 @@ if ($path === '/lead') { require __DIR__ . '/_app/lead.php'; exit; }
 // קישור מקוצר להשארת ביקורת בגוגל (302 כדי שאפשר יהיה לשנות יעד בעתיד)
 if ($path === '/review' || $path === '/review/') { header('X-Robots-Tag: noindex'); header('Location: https://search.google.com/local/writereview?placeid=ChIJ5ddUrGyzAhURLERS6UJwDHI', true, 302); exit; }
 if ($path === '/admin' || strpos($path, '/admin/') === 0) { require __DIR__ . '/_app/admin.php'; exit; }
+// מדידת לידים: לחיצות ווצאפ/חיוג, והדוח החודשי במייל (19.12.2026)
+require_once __DIR__ . '/_app/leadstats-site.php';
+if ($path === '/_lt') ls_track();
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET') { if ($host === 'www.mousecatcher.co.il') ls_monthly_tick(); ls_site_inject(); }
 // הפניות 301 מכתובות המערכת הישנה (ArtVision)
 $legacy = ['/legal/privacypolicy' => '/מדיניות-פרטיות', '/legal/termsofuse' => '/תנאי-שימוש', '/legal/regulation' => '/תנאי-שימוש', '/לוכד-' => '/', '/default.aspx' => '/', '/home' => '/', '/home/default.aspx' => '/'];
 $lp = rtrim($path, '/'); if ($lp === '') $lp = '/';

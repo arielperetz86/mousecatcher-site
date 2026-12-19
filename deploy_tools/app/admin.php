@@ -19,7 +19,7 @@ function page($title, $html, $wide = false) {
     if (ok()) {
         global $sub; $cur = explode('/', (string) $sub)[0];
         $nl = leads_new_count();
-        $nav = ['' => ['ראשי', '🏠'], 'pages' => ['עמודים', '📄'], 'leads' => ['לידים' . ($nl ? ' <i class="bdg">' . $nl . '</i>' : ''), '📥'], 'menu' => ['תפריט', '☰'], 'settings' => ['הגדרות', '⚙️']];
+        $nav = ['' => ['ראשי', '🏠'], 'pages' => ['עמודים', '📄'], 'leads' => ['לידים' . ($nl ? ' <i class="bdg">' . $nl . '</i>' : ''), '📥'], 'stats' => ['מדידת לידים', '📊'], 'menu' => ['תפריט', '☰'], 'settings' => ['הגדרות', '⚙️']];
         echo '<header class="ah"><a class="ah-logo" href="/admin">ניהול <b>הלוכד</b></a><nav>';
         foreach ($nav as $k => $v) echo '<a href="/admin' . ($k ? '/' . $k : '') . '"' . (($cur === $k || ($k === 'pages' && $cur === 'edit')) ? ' class="on"' : '') . '><span aria-hidden="true">' . $v[1] . '</span>' . $v[0] . '</a>';
         echo '</nav><div class="ah-end"><a href="/" target="_blank">לאתר ↗</a><a href="/admin/logout">יציאה</a></div></header>';
@@ -77,6 +77,7 @@ if (!ok()) {
     page('כניסה', $form);
 }
 
+if ($sub === 'stats') { require_once __DIR__ . '/leadstats-site.php'; if ($_SERVER['REQUEST_METHOD'] === 'POST') chk('stats'); ls_admin(); }
 if ($sub === 'settings') {
     $wf = DATA . '/weblead.php'; $msg = '';
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
