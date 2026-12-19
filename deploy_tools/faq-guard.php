@@ -98,17 +98,11 @@ function faq_guard_should_remove(string $html, array $questions, string $extraSk
     }
     // אזורים קבועים שלא נחשבים תוכן: תיבת עורך, פוטר, קישורים, תוכן עניינים, סרגל צד, "מה חדש באתר", המלצות
     $skipRe = '~author|editor|footer|related|children|breadcrumb|share|toc|sidebar|side-card|site-nav|menu|wnew|whatsnew|recommendation|method-link|wpcf7' .($extraSkip !== '' ? '|' . $extraSkip : '') . '~i';
-    $skipCache = [];
-    $skip = function (DOMNode $n) use ($skipRe, &$skipCache): bool {
+    $skip = function (DOMNode $n) use ($skipRe): bool {
         for ($p = $n; $p instanceof DOMElement; $p = $p->parentNode) {
-            $id = spl_object_id($p);
-            if (isset($skipCache[$id])) {
-                return $skipCache[$id];
-            }
             $tag = strtolower($p->tagName);
             if (in_array($tag, ['footer', 'nav', 'aside', 'header', 'form', 'script', 'style', 'noscript', 'template'], true)
                 || preg_match($skipRe, $p->getAttribute('id') . ' ' . $p->getAttribute('class'))) {
-                $skipCache[spl_object_id($n)] = true;
                 return true;
             }
         }
@@ -137,14 +131,12 @@ function faq_guard_should_remove(string $html, array $questions, string $extraSk
     $xp = new DOMXPath($dom);
     // כל האלמנטים לפי סדר המסמך
     $all = $xp->query('.//*', $body);
-    $order = [];
     $i = 0;
     $lastQ = -1;
     $h2s = [];
     $blocks = [];
     $qTags = ['h2', 'h3', 'h4', 'h5', 'summary', 'button', 'dt', 'strong', 'b', 'p', 'span', 'div', 'a'];
     foreach ($all as $el) {
-        $order[spl_object_id($el)] = $i;
         $tag = strtolower($el->tagName);
         if (in_array($tag, $qTags, true)) {
             $t = faq_guard_norm($el->textContent);
