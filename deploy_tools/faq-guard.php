@@ -143,6 +143,7 @@ function faq_guard_should_remove(string $html, array $questions, string $extraSk
         $lastQ = -1;
         $h2s = [];
         $blocks = [];
+        $links = [];
         foreach ($all as $el) {
             $tag = strtolower($el->tagName);
             if (in_array($tag, $qTags, true)) {
@@ -156,6 +157,9 @@ function faq_guard_should_remove(string $html, array $questions, string $extraSk
             }
             if ($tag === 'p' || $tag === 'li' || $tag === 'td') {
                 $blocks[] = [$i, $el];
+            }
+            if ($tag === 'a') {
+                $links[] = $i;
             }
             $i++;
         }
@@ -174,8 +178,15 @@ function faq_guard_should_remove(string $html, array $questions, string $extraSk
             continue;
         }
         // בלוק קישורים ("עוד על…", "מאמרים"): תקצירי מאמרים לא נחשבים, אבל רשימה או טבלה (למשל מחירים) כן
-        $linkBlock = (bool) preg_match('~^(עוד |מאמרים|כתבות|קראו גם|אולי יעניין|מהבלוג|עמודים קשורים|נושאים קשורים)~u', $ht);
         $end = $k + 1 < $n ? $h2s[$k + 1][0] : PHP_INT_MAX;
+        $linkCount = 0;
+        foreach ($links as $lp) {
+            if ($lp > $pos && $lp < $end) {
+                $linkCount++;
+            }
+        }
+        // נחשב בלוק קישורים רק כשבאמת יש בו קישורים (לפחות 2)
+        $linkBlock = $linkCount >= 2 && preg_match('~^(עוד |מאמרים|כתבות|קראו גם|אולי יעניין|מהבלוג|עמודים קשורים|נושאים קשורים)~u', $ht);
         $len = 0;
         foreach ($blocks as [$bp, $b]) {
             if ($bp <= $pos) {
