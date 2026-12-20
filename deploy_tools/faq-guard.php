@@ -129,28 +129,36 @@ function faq_guard_should_remove(string $html, array $questions, string $extraSk
         return false;
     }
     $xp = new DOMXPath($dom);
-    // כל האלמנטים לפי סדר המסמך
-    $all = $xp->query('.//*', $body);
-    $i = 0;
-    $lastQ = -1;
-    $h2s = [];
-    $blocks = [];
+    // שורש התוכן: אזור ה-main כשיש כזה (באנר עוגיות, נגישות ופוטר שמחוצה לו לא נחשבים)
+    $mainEl = $xp->query('//main')->item(0);
+    $root = $mainEl instanceof DOMElement ? $mainEl : $body;
     $qTags = ['h2', 'h3', 'h4', 'h5', 'summary', 'button', 'dt', 'strong', 'b', 'p', 'span', 'div', 'a'];
-    foreach ($all as $el) {
-        $tag = strtolower($el->tagName);
-        if (in_array($tag, $qTags, true)) {
-            $t = faq_guard_norm($el->textContent);
-            if (faq_guard_len($t) < 400 && $isQ($t) && !$skip($el)) {
-                $lastQ = $i;
+    // סורקים קודם בתוך main; אם השאלות לא שם - בכל הגוף
+    foreach ($root === $body ? [$body] : [$root, $body] as $scan) {
+        $all = $xp->query('.//*', $scan);
+        $i = 0;
+        $lastQ = -1;
+        $h2s = [];
+        $blocks = [];
+        foreach ($all as $el) {
+            $tag = strtolower($el->tagName);
+            if (in_array($tag, $qTags, true)) {
+                $t = faq_guard_norm($el->textContent);
+                if (faq_guard_len($t) < 400 && $isQ($t) && !$skip($el)) {
+                    $lastQ = $i;
+                }
             }
+            if ($tag === 'h2') {
+                $h2s[] = [$i, $el];
+            }
+            if ($tag === 'p' || $tag === 'li' || $tag === 'td') {
+                $blocks[] = [$i, $el];
+            }
+            $i++;
         }
-        if ($tag === 'h2') {
-            $h2s[] = [$i, $el];
+        if ($lastQ >= 0) {
+            break;
         }
-        if ($tag === 'p' || $tag === 'li' || $tag === 'td') {
-            $blocks[] = [$i, $el];
-        }
-        $i++;
     }
     if ($lastQ < 0) {
         return true; // השאלות לא מוצגות בעמוד
@@ -158,7 +166,8 @@ function faq_guard_should_remove(string $html, array $questions, string $extraSk
     $n = count($h2s);
     for ($k = 0; $k < $n; $k++) {
         [$pos, $h] = $h2s[$k];
-        if ($pos <= $lastQ || $skip($h) || $isQ(faq_guard_norm($h->textContent))) {
+        $ht = faq_guard_norm($h->textContent);
+        if ($pos <= $lastQ || $skip($h) || $isQ($ht) || preg_match('~^(עוד |מאמרים|כתבות|קראו גם|אולי יעניין|מהבלוג|עמודים קשורים|נושאים קשורים)~u', $ht)) {
             continue;
         }
         $end = $k + 1 < $n ? $h2s[$k + 1][0] : PHP_INT_MAX;
