@@ -101,6 +101,9 @@ function faq_guard_should_remove(string $html, array $questions, string $extraSk
     $skip = function (DOMNode $n) use ($skipRe): bool {
         for ($p = $n; $p instanceof DOMElement; $p = $p->parentNode) {
             $tag = strtolower($p->tagName);
+            if ($tag === 'body' || $tag === 'html') {
+                break; // מחלקות של body (למשל שם תבנית עם footer) לא קובעות
+            }
             if (in_array($tag, ['footer', 'nav', 'aside', 'header', 'form', 'script', 'style', 'noscript', 'template'], true)
                 || preg_match($skipRe, $p->getAttribute('id') . ' ' . $p->getAttribute('class'))) {
                 return true;
