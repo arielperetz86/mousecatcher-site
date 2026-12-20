@@ -173,7 +173,7 @@ function faq_guard_should_remove(string $html, array $questions, string $extraSk
         if ($pos <= $lastQ || $skip($h) || $isQ($ht)) {
             continue;
         }
-        // בלוק קישורים ("עוד על…", "מאמרים"): תקצירי מאמרים לא נחשבים, אבל טבלה (למשל מחירים) כן
+        // בלוק קישורים ("עוד על…", "מאמרים"): תקצירי מאמרים לא נחשבים, אבל רשימה או טבלה (למשל מחירים) כן
         $linkBlock = (bool) preg_match('~^(עוד |מאמרים|כתבות|קראו גם|אולי יעניין|מהבלוג|עמודים קשורים|נושאים קשורים)~u', $ht);
         $end = $k + 1 < $n ? $h2s[$k + 1][0] : PHP_INT_MAX;
         $len = 0;
@@ -188,8 +188,8 @@ function faq_guard_should_remove(string $html, array $questions, string $extraSk
                 continue;
             }
             $tag = strtolower($b->tagName);
-            if ($linkBlock && $tag !== 'td') {
-                continue;
+            if ($linkBlock && $tag === 'p') {
+                continue; // תקצירי מאמרים בבלוק קישורים לא נחשבים; רשימות וטבלאות כן
             }
             // לא סופרים פעמיים פסקה שנמצאת בתוך פריט רשימה או תא
             if ($tag !== 'td') {
